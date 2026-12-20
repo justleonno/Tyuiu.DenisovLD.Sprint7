@@ -1,5 +1,7 @@
 <Solution>
-  <Folder Name="/Project.V0/">
-    <Project Path="Project.V0/Project.V0.csproj" />
+  <Folder Name="/Project.V2/">
+    <Project Path="Project.V2.Lib/Project.V2.Lib.csproj" Id="2dbb93c6-053e-4b71-b482-78aa98653998" />
+    <Project Path="Project.V2.Test/Project.V2.Test.csproj" Id="44a0e974-2abc-4048-9691-87da02cceeff" />
+    <Project Path="Project.V2/Project.V2.csproj" Id="39121906-3d4f-49d3-a443-77c69cfea385" />
   </Folder>
 </Solution>

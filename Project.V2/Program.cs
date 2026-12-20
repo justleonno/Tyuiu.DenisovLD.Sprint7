@@ -1,4 +1,4 @@
-namespace Project.V0
+namespace Project.V2
 {
     internal static class Program
     {
