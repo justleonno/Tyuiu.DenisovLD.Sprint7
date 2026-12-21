@@ -1,0 +1,121 @@
+﻿using Project.V2.Lib;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace Project.V2
+{
+    public partial class FormEdit : Form
+    {
+        public FormEdit()
+        {
+            InitializeComponent();
+        }
+
+        private void dataGridViewEdit_DLD_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        static int rows;
+        static int cols;
+        static string openfilepath;
+        DataService ds = new DataService();
+
+        List<Shop> shop;
+
+
+        private void buttonOpenFile_DLD_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                openFileDialogEdit_DLD.ShowDialog();
+                openfilepath = openFileDialogEdit_DLD.FileName;
+                shop = ds.LoadFromFile(openfilepath);
+
+                dataGridViewEdit_DLD.DataSource = shop;
+                dataGridViewEdit_DLD.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+
+                buttonSaveOld_DLD.Enabled = true;
+                buttonSaveNew_DLD.Enabled = true;
+            }
+            catch
+            {
+                MessageBox.Show("Не был выбран файл! Выберите корректный файл!", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
+        }
+        private void buttonSaveNew_Click(object sender, EventArgs e)
+        {
+            try
+            { 
+                dataGridViewEdit_DLD.EndEdit();
+
+                saveFileDialogEdit_DLD.FileName = "NewEditedFile_Sprint7";
+                saveFileDialogEdit_DLD.InitialDirectory = Directory.GetCurrentDirectory();
+                saveFileDialogEdit_DLD.Filter = "CSV файлы (*.csv)|*.csv|Все файлы|*.*";
+                saveFileDialogEdit_DLD.AddExtension = true;
+
+                if (saveFileDialogEdit_DLD.ShowDialog() != DialogResult.OK)
+                {
+                    return;
+                }
+
+                string savefilepath = saveFileDialogEdit_DLD.FileName;
+                FileInfo fileinfo = new FileInfo(savefilepath);
+                bool fexists = fileinfo.Exists;
+
+                if (fexists) { File.Delete(savefilepath); }
+
+                int rows = dataGridViewEdit_DLD.RowCount;
+                int cols = dataGridViewEdit_DLD.ColumnCount;
+                string str = "";
+
+                for (int i = 0; i < rows; i++)
+                {
+                    for (int j = 0; j < cols; j++)
+                    {
+                        if (j != cols - 1)
+                        {
+                            str = str + dataGridViewEdit_DLD.Rows[i].Cells[j].Value + ";";
+                        }
+                        else
+                        {
+                            str = str + dataGridViewEdit_DLD.Rows[i].Cells[j].Value;
+                        }
+                    }
+                    File.AppendAllText(savefilepath, str + Environment.NewLine, Encoding.UTF8);
+                    str = "";
+
+                    List<Shop> shopout;
+                    shopout = ds.LoadFromFile(savefilepath);
+
+                    dataGridViewOutput_DLD.DataSource = shopout;
+                    dataGridViewOutput_DLD.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+
+                }
+            }
+            catch
+            {
+                MessageBox.Show("Файл не сохранен, так как файл с таким же именем используется другой программой. Закройте программу.", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
+            
+        }
+        private void buttonEditAbout_DLD_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("В данном окне вы можете изменить данные выбранного файла и сохранить в изменения в исходный или новый файл." + Environment.NewLine + Environment.NewLine +
+                "Инструкция: " + Environment.NewLine +
+                "> Выбираете файл для изменения кнопкой \"Выбрать файл\". " + Environment.NewLine +
+                "> Редактируете необходимые данные в левом нижнем окне. " + Environment.NewLine +
+                "> Кнопками \"Сохранить в исходный файл\" и \"Сохранить в новый файл\" непосредственно сохраняете файл. ", "Инструкция", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+    }
+}

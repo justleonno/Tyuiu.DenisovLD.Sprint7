@@ -29,11 +29,74 @@
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
+            buttonEdit_DLD = new Button();
+            buttonAbout_DLD = new Button();
+            buttonHZ_DLD = new Button();
+            toolTipMain_DLD = new ToolTip(components);
+            SuspendLayout();
+            // 
+            // buttonEdit_DLD
+            // 
+            buttonEdit_DLD.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            buttonEdit_DLD.BackColor = Color.FromArgb(128, 255, 128);
+            buttonEdit_DLD.Location = new Point(261, 160);
+            buttonEdit_DLD.MaximumSize = new Size(350, 100);
+            buttonEdit_DLD.MinimumSize = new Size(350, 100);
+            buttonEdit_DLD.Name = "buttonEdit_DLD";
+            buttonEdit_DLD.Size = new Size(350, 100);
+            buttonEdit_DLD.TabIndex = 0;
+            buttonEdit_DLD.Text = "Редактировать файл";
+            toolTipMain_DLD.SetToolTip(buttonEdit_DLD, "Открывает окно с функционалом редактирования csv файловв\r\n");
+            buttonEdit_DLD.UseVisualStyleBackColor = false;
+            buttonEdit_DLD.Click += buttonEdit_Click;
+            // 
+            // buttonAbout_DLD
+            // 
+            buttonAbout_DLD.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            buttonAbout_DLD.Location = new Point(797, 497);
+            buttonAbout_DLD.Name = "buttonAbout_DLD";
+            buttonAbout_DLD.Size = new Size(75, 23);
+            buttonAbout_DLD.TabIndex = 1;
+            buttonAbout_DLD.Text = "button2";
+            buttonAbout_DLD.UseVisualStyleBackColor = true;
+            // 
+            // buttonHZ_DLD
+            // 
+            buttonHZ_DLD.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            buttonHZ_DLD.Location = new Point(797, 526);
+            buttonHZ_DLD.Name = "buttonHZ_DLD";
+            buttonHZ_DLD.Size = new Size(75, 23);
+            buttonHZ_DLD.TabIndex = 2;
+            buttonHZ_DLD.Text = "button3";
+            buttonHZ_DLD.UseVisualStyleBackColor = true;
+            // 
+            // toolTipMain_DLD
+            // 
+            toolTipMain_DLD.IsBalloon = true;
+            // 
+            // FormMain
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
-            Text = "Form1";
+            BackColor = SystemColors.ActiveCaption;
+            ClientSize = new Size(884, 561);
+            Controls.Add(buttonHZ_DLD);
+            Controls.Add(buttonAbout_DLD);
+            Controls.Add(buttonEdit_DLD);
+            MinimumSize = new Size(900, 600);
+            Name = "FormMain";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Сеть магазинов: Главное Меню";
+            Load += FormMain_Load;
+            Resize += FormMain_Resize;
+            ResumeLayout(false);
         }
 
         #endregion
+
+        private Button buttonEdit_DLD;
+        private Button buttonAbout_DLD;
+        private Button buttonHZ_DLD;
+        private ToolTip toolTipMain_DLD;
     }
 }
