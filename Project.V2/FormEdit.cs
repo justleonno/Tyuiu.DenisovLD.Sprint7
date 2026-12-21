@@ -162,5 +162,35 @@ namespace Project.V2
                 "> Кнопками \"Сохранить в исходный файл\" и \"Сохранить в новый файл\" непосредственно сохраняете файл. ", "Инструкция", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
+
+        private void buttonFind_Click(object sender, EventArgs e)
+        {
+            string search = textBoxFind_DLD.Text.Trim();
+            if (string.IsNullOrEmpty(search)) return;
+            dataGridViewEdit_DLD.ClearSelection();
+            bool found = false;
+            foreach (DataGridViewRow row in dataGridViewEdit_DLD.Rows)
+            {
+                if (row.IsNewRow) continue;
+                foreach (DataGridViewCell cell in row.Cells)
+                {
+                    if ((cell.Value != null) && (cell.Value.ToString().Contains(search, StringComparison.OrdinalIgnoreCase)))
+                    {
+                        cell.Selected = true;
+                        if (!found)
+                        {
+                            dataGridViewEdit_DLD.CurrentCell = cell;
+                            found = true;
+                        }
+                        
+                    }
+                    
+                }
+            }
+            if (!found)
+            {
+                MessageBox.Show("Ничего не найдено.", "Поиск", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
     }
 }

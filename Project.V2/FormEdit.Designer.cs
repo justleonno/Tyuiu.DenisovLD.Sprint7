@@ -40,6 +40,10 @@
             buttonSaveOld_DLD = new Button();
             buttonEditAbout_DLD = new Button();
             toolTipEdit_DLD = new ToolTip(components);
+            groupBoxInOutput_DLD = new GroupBox();
+            buttonFind_DLD = new Button();
+            textBoxFindText_DLD = new TextBox();
+            textBoxFind_DLD = new TextBox();
             ((System.ComponentModel.ISupportInitialize)dataGridViewEdit_DLD).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dataGridViewOutput_DLD).BeginInit();
             ((System.ComponentModel.ISupportInitialize)splitContainerEdit_DLD).BeginInit();
@@ -56,7 +60,7 @@
             dataGridViewEdit_DLD.Location = new Point(0, 0);
             dataGridViewEdit_DLD.Name = "dataGridViewEdit_DLD";
             dataGridViewEdit_DLD.RowHeadersVisible = false;
-            dataGridViewEdit_DLD.Size = new Size(435, 382);
+            dataGridViewEdit_DLD.Size = new Size(485, 378);
             dataGridViewEdit_DLD.TabIndex = 0;
             dataGridViewEdit_DLD.CellContentClick += dataGridViewEdit_DLD_CellContentClick;
             // 
@@ -68,13 +72,13 @@
             dataGridViewOutput_DLD.Location = new Point(0, 0);
             dataGridViewOutput_DLD.Name = "dataGridViewOutput_DLD";
             dataGridViewOutput_DLD.RowHeadersVisible = false;
-            dataGridViewOutput_DLD.Size = new Size(421, 382);
+            dataGridViewOutput_DLD.Size = new Size(471, 378);
             dataGridViewOutput_DLD.TabIndex = 1;
             // 
             // splitContainerEdit_DLD
             // 
             splitContainerEdit_DLD.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            splitContainerEdit_DLD.Location = new Point(12, 192);
+            splitContainerEdit_DLD.Location = new Point(12, 96);
             splitContainerEdit_DLD.Name = "splitContainerEdit_DLD";
             // 
             // splitContainerEdit_DLD.Panel1
@@ -84,8 +88,8 @@
             // splitContainerEdit_DLD.Panel2
             // 
             splitContainerEdit_DLD.Panel2.Controls.Add(dataGridViewOutput_DLD);
-            splitContainerEdit_DLD.Size = new Size(860, 382);
-            splitContainerEdit_DLD.SplitterDistance = 435;
+            splitContainerEdit_DLD.Size = new Size(960, 378);
+            splitContainerEdit_DLD.SplitterDistance = 485;
             splitContainerEdit_DLD.TabIndex = 2;
             // 
             // openFileDialogEdit_DLD
@@ -135,7 +139,7 @@
             // 
             buttonEditAbout_DLD.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             buttonEditAbout_DLD.Image = (Image)resources.GetObject("buttonEditAbout_DLD.Image");
-            buttonEditAbout_DLD.Location = new Point(812, 12);
+            buttonEditAbout_DLD.Location = new Point(912, 12);
             buttonEditAbout_DLD.Name = "buttonEditAbout_DLD";
             buttonEditAbout_DLD.Size = new Size(60, 60);
             buttonEditAbout_DLD.TabIndex = 6;
@@ -147,17 +151,58 @@
             // 
             toolTipEdit_DLD.IsBalloon = true;
             // 
+            // groupBoxInOutput_DLD
+            // 
+            groupBoxInOutput_DLD.Location = new Point(12, 78);
+            groupBoxInOutput_DLD.Name = "groupBoxInOutput_DLD";
+            groupBoxInOutput_DLD.Size = new Size(860, 496);
+            groupBoxInOutput_DLD.TabIndex = 7;
+            groupBoxInOutput_DLD.TabStop = false;
+            groupBoxInOutput_DLD.Text = "Таблица";
+            // 
+            // buttonFind_DLD
+            // 
+            buttonFind_DLD.Image = (Image)resources.GetObject("buttonFind_DLD.Image");
+            buttonFind_DLD.Location = new Point(480, 12);
+            buttonFind_DLD.Name = "buttonFind_DLD";
+            buttonFind_DLD.Size = new Size(60, 60);
+            buttonFind_DLD.TabIndex = 8;
+            toolTipEdit_DLD.SetToolTip(buttonFind_DLD, "Поиск\r\nПодсвечивает в таблице элементы, содержащие введенные символы");
+            buttonFind_DLD.UseVisualStyleBackColor = true;
+            buttonFind_DLD.Click += buttonFind_Click;
+            // 
+            // textBoxFindText_DLD
+            // 
+            textBoxFindText_DLD.BorderStyle = BorderStyle.None;
+            textBoxFindText_DLD.Location = new Point(546, 27);
+            textBoxFindText_DLD.Name = "textBoxFindText_DLD";
+            textBoxFindText_DLD.ReadOnly = true;
+            textBoxFindText_DLD.Size = new Size(100, 16);
+            textBoxFindText_DLD.TabIndex = 9;
+            textBoxFindText_DLD.Text = "Поиск...";
+            // 
+            // textBoxFind_DLD
+            // 
+            textBoxFind_DLD.Location = new Point(546, 49);
+            textBoxFind_DLD.Name = "textBoxFind_DLD";
+            textBoxFind_DLD.Size = new Size(154, 23);
+            textBoxFind_DLD.TabIndex = 10;
+            // 
             // FormEdit
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(884, 586);
+            ClientSize = new Size(984, 486);
+            Controls.Add(textBoxFind_DLD);
+            Controls.Add(textBoxFindText_DLD);
+            Controls.Add(buttonFind_DLD);
             Controls.Add(buttonEditAbout_DLD);
             Controls.Add(buttonSaveOld_DLD);
             Controls.Add(buttonSaveNew_DLD);
             Controls.Add(buttonOpenFile_DLD);
             Controls.Add(splitContainerEdit_DLD);
-            MinimumSize = new Size(900, 625);
+            Controls.Add(groupBoxInOutput_DLD);
+            MinimumSize = new Size(825, 525);
             Name = "FormEdit";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Сеть магазинов: Редактировать файл";
@@ -168,6 +213,7 @@
             ((System.ComponentModel.ISupportInitialize)splitContainerEdit_DLD).EndInit();
             splitContainerEdit_DLD.ResumeLayout(false);
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -182,5 +228,9 @@
         private Button buttonSaveOld_DLD;
         private Button buttonEditAbout_DLD;
         private ToolTip toolTipEdit_DLD;
+        private GroupBox groupBoxInOutput_DLD;
+        private Button buttonFind_DLD;
+        private TextBox textBoxFindText_DLD;
+        private TextBox textBoxFind_DLD;
     }
 }
