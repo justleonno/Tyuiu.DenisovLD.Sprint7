@@ -129,6 +129,7 @@
             buttonSaveOld_DLD.TabIndex = 5;
             toolTipEdit_DLD.SetToolTip(buttonSaveOld_DLD, "Сохранить в исходный файл\r\nСохраняет изменения в исходный файл");
             buttonSaveOld_DLD.UseVisualStyleBackColor = true;
+            buttonSaveOld_DLD.Click += buttonSaveOld_Click;
             // 
             // buttonEditAbout_DLD
             // 

@@ -47,10 +47,55 @@ namespace Project.V2
             }
             catch
             {
-                MessageBox.Show("Не был выбран файл! Выберите корректный файл!", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Не был выбран файл или файл используется другой программой.", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
         }
+        private void buttonSaveOld_Click(object sender, EventArgs e)
+        {
+            DialogResult result = MessageBox.Show("Вы уверены, что хотите перезаписать исходный файл? Данное действие будет невозможно отменить.", "Перезаписать файл",  MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (result == DialogResult.Yes)
+            {
+                try
+                {
+                    int rows = dataGridViewEdit_DLD.RowCount;
+                    int cols = dataGridViewEdit_DLD.ColumnCount;
+                    string str = "";
+                    File.WriteAllText(openfilepath, "");
+                    for (int i = 0; i < rows; i++)
+                    {
+                        for (int j = 0; j < cols; j++)
+                        {
+                            if (j != cols - 1)
+                            {
+                                str = str + dataGridViewEdit_DLD.Rows[i].Cells[j].Value + ";";
+                            }
+                            else
+                            {
+                                str = str + dataGridViewEdit_DLD.Rows[i].Cells[j].Value;
+                            }
+                        }
+                        File.AppendAllText(openfilepath, str + Environment.NewLine, Encoding.UTF8);
+                        str = "";
+
+                        List<Shop> shopout;
+                        shopout = ds.LoadFromFile(openfilepath);
+
+                        dataGridViewOutput_DLD.DataSource = shopout;
+                        dataGridViewOutput_DLD.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+                    }
+                }
+                catch
+                {
+                    MessageBox.Show("Файл не сохранен, так как исходный файл используется другой программой. Закройте программу.", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+            else
+            {
+                return;
+            }
+        }
+
         private void buttonSaveNew_Click(object sender, EventArgs e)
         {
             try
