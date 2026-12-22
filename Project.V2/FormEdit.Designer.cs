@@ -40,8 +40,10 @@
             buttonSaveOld_DLD = new Button();
             buttonEditAbout_DLD = new Button();
             toolTipEdit_DLD = new ToolTip(components);
-            groupBoxInOutput_DLD = new GroupBox();
             buttonFind_DLD = new Button();
+            buttonRemoveRow_DLD = new Button();
+            buttonAddRow_DLD = new Button();
+            groupBoxInOutput_DLD = new GroupBox();
             textBoxFindText_DLD = new TextBox();
             textBoxFind_DLD = new TextBox();
             ((System.ComponentModel.ISupportInitialize)dataGridViewEdit_DLD).BeginInit();
@@ -50,6 +52,7 @@
             splitContainerEdit_DLD.Panel1.SuspendLayout();
             splitContainerEdit_DLD.Panel2.SuspendLayout();
             splitContainerEdit_DLD.SuspendLayout();
+            groupBoxInOutput_DLD.SuspendLayout();
             SuspendLayout();
             // 
             // dataGridViewEdit_DLD
@@ -151,15 +154,6 @@
             // 
             toolTipEdit_DLD.IsBalloon = true;
             // 
-            // groupBoxInOutput_DLD
-            // 
-            groupBoxInOutput_DLD.Location = new Point(12, 78);
-            groupBoxInOutput_DLD.Name = "groupBoxInOutput_DLD";
-            groupBoxInOutput_DLD.Size = new Size(860, 496);
-            groupBoxInOutput_DLD.TabIndex = 7;
-            groupBoxInOutput_DLD.TabStop = false;
-            groupBoxInOutput_DLD.Text = "Таблица";
-            // 
             // buttonFind_DLD
             // 
             buttonFind_DLD.Image = (Image)resources.GetObject("buttonFind_DLD.Image");
@@ -170,6 +164,41 @@
             toolTipEdit_DLD.SetToolTip(buttonFind_DLD, "Поиск\r\nПодсвечивает в таблице элементы, содержащие введенные символы");
             buttonFind_DLD.UseVisualStyleBackColor = true;
             buttonFind_DLD.Click += buttonFind_Click;
+            // 
+            // buttonRemoveRow_DLD
+            // 
+            buttonRemoveRow_DLD.Enabled = false;
+            buttonRemoveRow_DLD.Location = new Point(79, 0);
+            buttonRemoveRow_DLD.Name = "buttonRemoveRow_DLD";
+            buttonRemoveRow_DLD.Size = new Size(15, 15);
+            buttonRemoveRow_DLD.TabIndex = 12;
+            buttonRemoveRow_DLD.Text = "‾ ";
+            toolTipEdit_DLD.SetToolTip(buttonRemoveRow_DLD, "Убрать строку");
+            buttonRemoveRow_DLD.UseVisualStyleBackColor = true;
+            buttonRemoveRow_DLD.Click += buttonRemoveRow_Click;
+            // 
+            // buttonAddRow_DLD
+            // 
+            buttonAddRow_DLD.Enabled = false;
+            buttonAddRow_DLD.Location = new Point(62, 0);
+            buttonAddRow_DLD.Name = "buttonAddRow_DLD";
+            buttonAddRow_DLD.Size = new Size(15, 15);
+            buttonAddRow_DLD.TabIndex = 11;
+            buttonAddRow_DLD.Text = "⁺";
+            toolTipEdit_DLD.SetToolTip(buttonAddRow_DLD, "Добавить строку");
+            buttonAddRow_DLD.UseVisualStyleBackColor = true;
+            buttonAddRow_DLD.Click += buttonAddRow_Click;
+            // 
+            // groupBoxInOutput_DLD
+            // 
+            groupBoxInOutput_DLD.Controls.Add(buttonRemoveRow_DLD);
+            groupBoxInOutput_DLD.Controls.Add(buttonAddRow_DLD);
+            groupBoxInOutput_DLD.Location = new Point(12, 78);
+            groupBoxInOutput_DLD.Name = "groupBoxInOutput_DLD";
+            groupBoxInOutput_DLD.Size = new Size(860, 496);
+            groupBoxInOutput_DLD.TabIndex = 7;
+            groupBoxInOutput_DLD.TabStop = false;
+            groupBoxInOutput_DLD.Text = "Таблица";
             // 
             // textBoxFindText_DLD
             // 
@@ -212,6 +241,7 @@
             splitContainerEdit_DLD.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)splitContainerEdit_DLD).EndInit();
             splitContainerEdit_DLD.ResumeLayout(false);
+            groupBoxInOutput_DLD.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -232,5 +262,7 @@
         private Button buttonFind_DLD;
         private TextBox textBoxFindText_DLD;
         private TextBox textBoxFind_DLD;
+        private Button buttonRemoveRow_DLD;
+        private Button buttonAddRow_DLD;
     }
 }

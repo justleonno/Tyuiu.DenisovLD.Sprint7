@@ -28,7 +28,7 @@ namespace Project.V2
         static string openfilepath;
         DataService ds = new DataService();
 
-        List<Shop> shop;
+        BindingList<Shop> shop;
 
 
         private void buttonOpenFile_DLD_Click(object sender, EventArgs e)
@@ -37,19 +37,33 @@ namespace Project.V2
             {
                 openFileDialogEdit_DLD.ShowDialog();
                 openfilepath = openFileDialogEdit_DLD.FileName;
-                shop = ds.LoadFromFile(openfilepath);
+                shop = new BindingList<Shop>(ds.LoadFromFile(openfilepath));
 
                 dataGridViewEdit_DLD.DataSource = shop;
                 dataGridViewEdit_DLD.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
 
                 buttonSaveOld_DLD.Enabled = true;
                 buttonSaveNew_DLD.Enabled = true;
+                buttonAddRow_DLD.Enabled = true;
+                buttonRemoveRow_DLD.Enabled = true;
             }
             catch
             {
                 MessageBox.Show("Не был выбран файл или файл используется другой программой.", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
+        }
+        private void buttonAddRow_Click(object sender, EventArgs e)
+        {
+            shop.Add(new Shop { num = "", name = "", address = "", phone = "" });
+        }
+        private void buttonRemoveRow_Click(object sender, EventArgs e)
+        {
+            if (shop.Count > 0)
+            {
+                shop.Remove(shop[shop.Count- 1]);
+            }
+            else { return; }
         }
         private void buttonSaveOld_Click(object sender, EventArgs e)
         {
