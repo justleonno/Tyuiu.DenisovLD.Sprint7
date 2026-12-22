@@ -62,6 +62,8 @@
             buttonAbout_DLD.TabIndex = 1;
             toolTipMain_DLD.SetToolTip(buttonAbout_DLD, "О программе");
             buttonAbout_DLD.UseVisualStyleBackColor = false;
+            buttonAbout_DLD.Click += buttonAbout_Click;
+
             // 
             // buttonHZ_DLD
             // 

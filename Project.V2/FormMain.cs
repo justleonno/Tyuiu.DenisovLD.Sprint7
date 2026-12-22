@@ -30,5 +30,10 @@ namespace Project.V2
             FormEdit formedit = new FormEdit();
             formedit.ShowDialog();
         }
+        private void buttonAbout_Click(object sender, EventArgs e)
+        {
+            FormAbout about = new FormAbout();
+            about.ShowDialog();
+        }
     }
 }
