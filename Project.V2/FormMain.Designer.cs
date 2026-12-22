@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormMain));
             buttonEdit_DLD = new Button();
             buttonAbout_DLD = new Button();
             buttonHZ_DLD = new Button();
@@ -53,17 +54,19 @@
             // buttonAbout_DLD
             // 
             buttonAbout_DLD.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            buttonAbout_DLD.Location = new Point(797, 497);
+            buttonAbout_DLD.BackColor = Color.FromArgb(128, 128, 255);
+            buttonAbout_DLD.Image = (Image)resources.GetObject("buttonAbout_DLD.Image");
+            buttonAbout_DLD.Location = new Point(797, 474);
             buttonAbout_DLD.Name = "buttonAbout_DLD";
-            buttonAbout_DLD.Size = new Size(75, 23);
+            buttonAbout_DLD.Size = new Size(75, 75);
             buttonAbout_DLD.TabIndex = 1;
-            buttonAbout_DLD.Text = "button2";
-            buttonAbout_DLD.UseVisualStyleBackColor = true;
+            toolTipMain_DLD.SetToolTip(buttonAbout_DLD, "О программе");
+            buttonAbout_DLD.UseVisualStyleBackColor = false;
             // 
             // buttonHZ_DLD
             // 
             buttonHZ_DLD.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            buttonHZ_DLD.Location = new Point(797, 526);
+            buttonHZ_DLD.Location = new Point(730, 74);
             buttonHZ_DLD.Name = "buttonHZ_DLD";
             buttonHZ_DLD.Size = new Size(75, 23);
             buttonHZ_DLD.TabIndex = 2;
