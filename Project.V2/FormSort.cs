@@ -21,6 +21,7 @@ namespace Project.V2
         DataService ds = new DataService();
         string openfilepath;
         BindingList<Shop> shop;
+        BindingList<Shop> filshops;
         private void buttonOpenFile_DLD_Click(object sender, EventArgs e)
         {
             try
@@ -29,9 +30,20 @@ namespace Project.V2
                 openfilepath = openFileDialogSort_DLD.FileName;
                 shop = new BindingList<Shop>(ds.LoadFromFile(openfilepath));
 
+                filshops = new BindingList<Shop>(ds.LoadFromFile(openfilepath));
+                comboBoxFilter_DLD.Items.Clear();
+                comboBoxFilter_DLD.Items.Add("Все магазины");
+                var unique = filshops.Skip(1).Select(s => s.name).Distinct().ToList();
+                foreach (string n in unique)
+                {
+                    comboBoxFilter_DLD.Items.Add(n);
+                }
+                comboBoxFilter_DLD.SelectedIndex = 0;
+
                 dataGridViewSort_DLD.DataSource = shop;
                 dataGridViewSort_DLD.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
                 comboBoxSort_DLD.Enabled = true;
+                comboBoxFilter_DLD.Enabled = true;
                 buttonSaveFile_DLD.Enabled = true;
 
                 textBoxAmount_DLD.Text = "Кол-во: " + ds.CountShops(shop.ToList()).ToString();
@@ -40,10 +52,13 @@ namespace Project.V2
                 textBoxMin_DLD.Text = "Мин: " + ds.MinShops(shop.ToList()).ToString() + " руб.";
                 textBoxMax_DLD.Text = "Макс: " + ds.MaxShops(shop.ToList()).ToString() + " руб.";
 
+
+                chartSort_DLD.Series[0].Points.Clear();
                 this.chartSort_DLD.ChartAreas[0].AxisX.Title = "Сеть магазинов";
                 this.chartSort_DLD.ChartAreas[0].AxisY.Title = "Выручка";
                 this.chartSort_DLD.ChartAreas[0].AxisX.Interval = 1;
                 chartSort_DLD.Series[0].IsXValueIndexed = true;
+
 
                 Dictionary<string, double> momey = shop.GroupBy(s => s.name)
                     .ToDictionary(group => group.Key,
@@ -65,6 +80,39 @@ namespace Project.V2
             {
                 buttonSort_DLD.Enabled = true;
             }
+        }
+        private void comboBoxFilter_DLD_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (comboBoxFilter_DLD.SelectedIndex != 0)
+            {
+                buttonFilter_DLD.Enabled = true;
+            }
+        }
+        private void buttonFilter_Click(object sender, EventArgs e)
+        {
+            if (filshops == null || filshops.Count == 0)
+            {
+                return;
+            }
+            if (comboBoxFilter_DLD.SelectedIndex == 0)
+            {
+                shop = new BindingList<Shop>(filshops.ToList());
+                dataGridViewSort_DLD.DataSource = shop;
+                return;
+            }
+            string selname = comboBoxFilter_DLD.SelectedItem.ToString();
+            List<Shop> filteredshop = new List<Shop>();
+            filteredshop.Add(filshops[0]);
+            for (int i = 1; i < filshops.Count; i++ )
+            {
+                if (filshops[i].name == selname)
+                {
+                    filteredshop.Add(filshops[i]);
+                }
+            }
+            shop = new BindingList<Shop>(filteredshop);
+            dataGridViewSort_DLD.DataSource = shop;
+
         }
         private void buttonSort_Click(object sender, EventArgs e)
         {
@@ -201,6 +249,17 @@ namespace Project.V2
             {
                 MessageBox.Show("Ничего не найдено.", "Поиск", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
+        }
+
+        private void buttonSortInfo_DLD_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("В данном окне вы можете отсортировать или отфильтровать файл различными способами и посмотреть краткую статистику его данных. Также, вы можете сохранить изменения в новый файл." + Environment.NewLine + Environment.NewLine +
+                "Инструкция:" + Environment.NewLine +
+                "> Выбираете файл для изменения кнопкой \"Выбрать файл\". " + Environment.NewLine +
+                "> Выбираете способ отсортировки файла под кнопкой \"Отсортировать\" " + Environment.NewLine +
+                "> Сортируете файл кнопкой \"Отсортировать\". " + Environment.NewLine +
+                "> Выбираете способ фильтрации под кнопкой \"Отфильтровать\" " + Environment.NewLine +
+                "> Фильтруете файкл кнопкой \"Отфильтровать\". ", "Инструкция", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 }

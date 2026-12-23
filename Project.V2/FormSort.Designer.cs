@@ -37,15 +37,15 @@
             openFileDialogSort_DLD = new OpenFileDialog();
             toolTipSort_DLD = new ToolTip(components);
             buttonSort_DLD = new Button();
+            buttonSortInfo_DLD = new Button();
+            buttonSaveFile_DLD = new Button();
+            buttonFind_DLD = new Button();
             saveFileDialogSort_DLD = new SaveFileDialog();
             chartSort_DLD = new System.Windows.Forms.DataVisualization.Charting.Chart();
             comboBoxSort_DLD = new ComboBox();
-            buttonSortInfo_DLD = new Button();
             splitContainerSort_DLD = new SplitContainer();
             dataGridViewSort_DLD = new DataGridView();
             groupBoxSort_DLD = new GroupBox();
-            buttonSaveFile_DLD = new Button();
-            buttonFind_DLD = new Button();
             textBoxFind_DLD = new TextBox();
             textBoxFindText_DLD = new TextBox();
             groupBoxStats_DLD = new GroupBox();
@@ -54,6 +54,8 @@
             textBoxAvg_DLD = new TextBox();
             textBoxAmount_DLD = new TextBox();
             textBoxMin_DLD = new TextBox();
+            buttonFilter_DLD = new Button();
+            comboBoxFilter_DLD = new ComboBox();
             ((System.ComponentModel.ISupportInitialize)chartSort_DLD).BeginInit();
             ((System.ComponentModel.ISupportInitialize)splitContainerSort_DLD).BeginInit();
             splitContainerSort_DLD.Panel1.SuspendLayout();
@@ -70,6 +72,7 @@
             buttonOpenFile_DLD.Name = "buttonOpenFile_DLD";
             buttonOpenFile_DLD.Size = new Size(150, 60);
             buttonOpenFile_DLD.TabIndex = 0;
+            toolTipSort_DLD.SetToolTip(buttonOpenFile_DLD, "Выбрать файл\r\nОткрыть файл для редактирования\r\n");
             buttonOpenFile_DLD.UseVisualStyleBackColor = true;
             buttonOpenFile_DLD.Click += buttonOpenFile_DLD_Click;
             // 
@@ -93,6 +96,41 @@
             toolTipSort_DLD.SetToolTip(buttonSort_DLD, "Отсортировать таблицу\r\nОтсортирует таблицу по выбранному сценарию\r\n");
             buttonSort_DLD.UseVisualStyleBackColor = true;
             buttonSort_DLD.Click += buttonSort_Click;
+            // 
+            // buttonSortInfo_DLD
+            // 
+            buttonSortInfo_DLD.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            buttonSortInfo_DLD.Image = (Image)resources.GetObject("buttonSortInfo_DLD.Image");
+            buttonSortInfo_DLD.Location = new Point(1044, 12);
+            buttonSortInfo_DLD.Name = "buttonSortInfo_DLD";
+            buttonSortInfo_DLD.Size = new Size(60, 60);
+            buttonSortInfo_DLD.TabIndex = 5;
+            toolTipSort_DLD.SetToolTip(buttonSortInfo_DLD, "Инструкция");
+            buttonSortInfo_DLD.UseVisualStyleBackColor = true;
+            buttonSortInfo_DLD.Click += buttonSortInfo_DLD_Click;
+            // 
+            // buttonSaveFile_DLD
+            // 
+            buttonSaveFile_DLD.Enabled = false;
+            buttonSaveFile_DLD.Image = (Image)resources.GetObject("buttonSaveFile_DLD.Image");
+            buttonSaveFile_DLD.Location = new Point(168, 12);
+            buttonSaveFile_DLD.Name = "buttonSaveFile_DLD";
+            buttonSaveFile_DLD.Size = new Size(150, 60);
+            buttonSaveFile_DLD.TabIndex = 8;
+            toolTipSort_DLD.SetToolTip(buttonSaveFile_DLD, "Сохранить в новый файл\r\nСохраняет изменения в новый файл с новым именем в формате .csv\r\n");
+            buttonSaveFile_DLD.UseVisualStyleBackColor = true;
+            buttonSaveFile_DLD.Click += buttonSaveNew_Click;
+            // 
+            // buttonFind_DLD
+            // 
+            buttonFind_DLD.Image = (Image)resources.GetObject("buttonFind_DLD.Image");
+            buttonFind_DLD.Location = new Point(645, 12);
+            buttonFind_DLD.Name = "buttonFind_DLD";
+            buttonFind_DLD.Size = new Size(60, 60);
+            buttonFind_DLD.TabIndex = 9;
+            toolTipSort_DLD.SetToolTip(buttonFind_DLD, "Поиск\r\nПодсвечивает в таблице элементы, содержащие введенные символы\r\n");
+            buttonFind_DLD.UseVisualStyleBackColor = true;
+            buttonFind_DLD.Click += buttonFind_Click;
             // 
             // saveFileDialogSort_DLD
             // 
@@ -126,16 +164,6 @@
             comboBoxSort_DLD.Size = new Size(155, 23);
             comboBoxSort_DLD.TabIndex = 3;
             comboBoxSort_DLD.SelectedIndexChanged += comboBoxSort_DLD_SelectedIndexChanged;
-            // 
-            // buttonSortInfo_DLD
-            // 
-            buttonSortInfo_DLD.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            buttonSortInfo_DLD.Image = (Image)resources.GetObject("buttonSortInfo_DLD.Image");
-            buttonSortInfo_DLD.Location = new Point(1044, 12);
-            buttonSortInfo_DLD.Name = "buttonSortInfo_DLD";
-            buttonSortInfo_DLD.Size = new Size(60, 60);
-            buttonSortInfo_DLD.TabIndex = 5;
-            buttonSortInfo_DLD.UseVisualStyleBackColor = true;
             // 
             // splitContainerSort_DLD
             // 
@@ -179,30 +207,9 @@
             groupBoxSort_DLD.TabStop = false;
             groupBoxSort_DLD.Text = "Таблица";
             // 
-            // buttonSaveFile_DLD
-            // 
-            buttonSaveFile_DLD.Enabled = false;
-            buttonSaveFile_DLD.Image = (Image)resources.GetObject("buttonSaveFile_DLD.Image");
-            buttonSaveFile_DLD.Location = new Point(168, 12);
-            buttonSaveFile_DLD.Name = "buttonSaveFile_DLD";
-            buttonSaveFile_DLD.Size = new Size(150, 60);
-            buttonSaveFile_DLD.TabIndex = 8;
-            buttonSaveFile_DLD.UseVisualStyleBackColor = true;
-            buttonSaveFile_DLD.Click += buttonSaveNew_Click;
-            // 
-            // buttonFind_DLD
-            // 
-            buttonFind_DLD.Image = (Image)resources.GetObject("buttonFind_DLD.Image");
-            buttonFind_DLD.Location = new Point(485, 11);
-            buttonFind_DLD.Name = "buttonFind_DLD";
-            buttonFind_DLD.Size = new Size(60, 60);
-            buttonFind_DLD.TabIndex = 9;
-            buttonFind_DLD.UseVisualStyleBackColor = true;
-            buttonFind_DLD.Click += buttonFind_Click;
-            // 
             // textBoxFind_DLD
             // 
-            textBoxFind_DLD.Location = new Point(551, 42);
+            textBoxFind_DLD.Location = new Point(711, 43);
             textBoxFind_DLD.Name = "textBoxFind_DLD";
             textBoxFind_DLD.Size = new Size(154, 23);
             textBoxFind_DLD.TabIndex = 12;
@@ -210,7 +217,7 @@
             // textBoxFindText_DLD
             // 
             textBoxFindText_DLD.BorderStyle = BorderStyle.None;
-            textBoxFindText_DLD.Location = new Point(551, 20);
+            textBoxFindText_DLD.Location = new Point(711, 21);
             textBoxFindText_DLD.Name = "textBoxFindText_DLD";
             textBoxFindText_DLD.ReadOnly = true;
             textBoxFindText_DLD.Size = new Size(100, 16);
@@ -276,11 +283,36 @@
             textBoxMin_DLD.Size = new Size(120, 16);
             textBoxMin_DLD.TabIndex = 3;
             // 
+            // buttonFilter_DLD
+            // 
+            buttonFilter_DLD.Enabled = false;
+            buttonFilter_DLD.Location = new Point(485, 12);
+            buttonFilter_DLD.Name = "buttonFilter_DLD";
+            buttonFilter_DLD.Size = new Size(150, 31);
+            buttonFilter_DLD.TabIndex = 14;
+            buttonFilter_DLD.Text = "Отфильтровать";
+            toolTipSort_DLD.SetToolTip(buttonFilter_DLD, "Отфильтровать таблицу\r\nОтфильтрует таблицу по выбранному сценарию\r\n");
+            buttonFilter_DLD.UseVisualStyleBackColor = true;
+            buttonFilter_DLD.Click += buttonFilter_Click;
+            // 
+            // comboBoxFilter_DLD
+            // 
+            comboBoxFilter_DLD.DropDownStyle = ComboBoxStyle.DropDownList;
+            comboBoxFilter_DLD.Enabled = false;
+            comboBoxFilter_DLD.FormattingEnabled = true;
+            comboBoxFilter_DLD.Location = new Point(485, 49);
+            comboBoxFilter_DLD.Name = "comboBoxFilter_DLD";
+            comboBoxFilter_DLD.Size = new Size(150, 23);
+            comboBoxFilter_DLD.TabIndex = 15;
+            comboBoxFilter_DLD.SelectedIndexChanged += comboBoxFilter_DLD_SelectedIndexChanged;
+            // 
             // FormSort
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1116, 617);
+            Controls.Add(comboBoxFilter_DLD);
+            Controls.Add(buttonFilter_DLD);
             Controls.Add(groupBoxStats_DLD);
             Controls.Add(textBoxFind_DLD);
             Controls.Add(textBoxFindText_DLD);
@@ -292,7 +324,7 @@
             Controls.Add(comboBoxSort_DLD);
             Controls.Add(buttonOpenFile_DLD);
             Controls.Add(groupBoxSort_DLD);
-            MinimumSize = new Size(825, 525);
+            MinimumSize = new Size(975, 525);
             Name = "FormSort";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Сеть магазинов: Сортировка";
@@ -331,5 +363,7 @@
         private TextBox textBoxMax_DLD;
         private TextBox textBoxAvg_DLD;
         private TextBox textBoxMin_DLD;
+        private Button buttonFilter_DLD;
+        private ComboBox comboBoxFilter_DLD;
     }
 }
