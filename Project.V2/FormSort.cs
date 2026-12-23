@@ -98,6 +98,11 @@ namespace Project.V2
             {
                 shop = new BindingList<Shop>(filshops.ToList());
                 dataGridViewSort_DLD.DataSource = shop;
+                textBoxAmount_DLD.Text = "Кол-во: " + ds.CountShops(shop.ToList()).ToString();
+                textBoxSum_DLD.Text = "Сумма: " + ds.SumShops(shop.ToList()).ToString() + " руб.";
+                textBoxAvg_DLD.Text = "Среднее: " + ds.AverageShops(shop.ToList()).ToString() + " руб.";
+                textBoxMin_DLD.Text = "Мин: " + ds.MinShops(shop.ToList()).ToString() + " руб.";
+                textBoxMax_DLD.Text = "Макс: " + ds.MaxShops(shop.ToList()).ToString() + " руб.";
                 return;
             }
             string selname = comboBoxFilter_DLD.SelectedItem.ToString();
@@ -109,6 +114,11 @@ namespace Project.V2
                 {
                     filteredshop.Add(filshops[i]);
                 }
+                textBoxAmount_DLD.Text = "Кол-во: " + ds.CountShops(filteredshop.ToList()).ToString();
+                textBoxSum_DLD.Text = "Сумма: " + ds.SumShops(filteredshop.ToList()).ToString() + " руб.";
+                textBoxAvg_DLD.Text = "Среднее: " + Math.Round(ds.AverageShops(filteredshop.ToList()), 3).ToString() + " руб.";
+                textBoxMin_DLD.Text = "Мин: " + ds.MinShops(filteredshop.ToList()).ToString() + " руб.";
+                textBoxMax_DLD.Text = "Макс: " + ds.MaxShops(filteredshop.ToList()).ToString() + " руб.";
             }
             shop = new BindingList<Shop>(filteredshop);
             dataGridViewSort_DLD.DataSource = shop;
