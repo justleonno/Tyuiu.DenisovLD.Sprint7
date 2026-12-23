@@ -126,7 +126,7 @@
             buttonSaveNew_DLD.Name = "buttonSaveNew_DLD";
             buttonSaveNew_DLD.Size = new Size(150, 60);
             buttonSaveNew_DLD.TabIndex = 4;
-            toolTipEdit_DLD.SetToolTip(buttonSaveNew_DLD, "Сохранить в новый файл\r\nСохраняет изменения в новый файл с новым именем в формате .csv\r\n");
+            toolTipEdit_DLD.SetToolTip(buttonSaveNew_DLD, "Сохранить как...\r\nСохраняет изменения в новый файл с новым именем в формате .csv\r\n");
             buttonSaveNew_DLD.UseVisualStyleBackColor = true;
             buttonSaveNew_DLD.Click += buttonSaveNew_Click;
             // 
@@ -138,7 +138,7 @@
             buttonSaveOld_DLD.Name = "buttonSaveOld_DLD";
             buttonSaveOld_DLD.Size = new Size(150, 60);
             buttonSaveOld_DLD.TabIndex = 5;
-            toolTipEdit_DLD.SetToolTip(buttonSaveOld_DLD, "Сохранить в исходный файл\r\nСохраняет изменения в исходный файл");
+            toolTipEdit_DLD.SetToolTip(buttonSaveOld_DLD, "Сохранить\r\nСохраняет изменения в исходный файл");
             buttonSaveOld_DLD.UseVisualStyleBackColor = true;
             buttonSaveOld_DLD.Click += buttonSaveOld_Click;
             // 

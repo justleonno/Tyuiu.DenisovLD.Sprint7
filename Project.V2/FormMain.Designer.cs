@@ -74,7 +74,7 @@
             buttonSort_DLD.Name = "buttonSort_DLD";
             buttonSort_DLD.Size = new Size(350, 106);
             buttonSort_DLD.TabIndex = 2;
-            buttonSort_DLD.Text = "Отсортировать файл";
+            buttonSort_DLD.Text = "Сортировка и Статистика";
             toolTipMain_DLD.SetToolTip(buttonSort_DLD, "Открывает окно с функционалом отсортировки csv файловв\r\n");
             buttonSort_DLD.UseVisualStyleBackColor = false;
             buttonSort_DLD.Click += buttonSort_Click;

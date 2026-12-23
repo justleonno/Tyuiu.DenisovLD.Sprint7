@@ -40,6 +40,12 @@
             buttonSortInfo_DLD = new Button();
             buttonSaveFile_DLD = new Button();
             buttonFind_DLD = new Button();
+            buttonFilter_DLD = new Button();
+            textBoxSum_DLD = new TextBox();
+            textBoxMax_DLD = new TextBox();
+            textBoxAvg_DLD = new TextBox();
+            textBoxAmount_DLD = new TextBox();
+            textBoxMin_DLD = new TextBox();
             saveFileDialogSort_DLD = new SaveFileDialog();
             chartSort_DLD = new System.Windows.Forms.DataVisualization.Charting.Chart();
             comboBoxSort_DLD = new ComboBox();
@@ -49,12 +55,6 @@
             textBoxFind_DLD = new TextBox();
             textBoxFindText_DLD = new TextBox();
             groupBoxStats_DLD = new GroupBox();
-            textBoxSum_DLD = new TextBox();
-            textBoxMax_DLD = new TextBox();
-            textBoxAvg_DLD = new TextBox();
-            textBoxAmount_DLD = new TextBox();
-            textBoxMin_DLD = new TextBox();
-            buttonFilter_DLD = new Button();
             comboBoxFilter_DLD = new ComboBox();
             ((System.ComponentModel.ISupportInitialize)chartSort_DLD).BeginInit();
             ((System.ComponentModel.ISupportInitialize)splitContainerSort_DLD).BeginInit();
@@ -132,6 +132,68 @@
             buttonFind_DLD.UseVisualStyleBackColor = true;
             buttonFind_DLD.Click += buttonFind_Click;
             // 
+            // buttonFilter_DLD
+            // 
+            buttonFilter_DLD.Enabled = false;
+            buttonFilter_DLD.Location = new Point(485, 12);
+            buttonFilter_DLD.Name = "buttonFilter_DLD";
+            buttonFilter_DLD.Size = new Size(150, 31);
+            buttonFilter_DLD.TabIndex = 14;
+            buttonFilter_DLD.Text = "Отфильтровать";
+            toolTipSort_DLD.SetToolTip(buttonFilter_DLD, "Отфильтровать таблицу\r\nОтфильтрует таблицу по выбранному сценарию\r\n");
+            buttonFilter_DLD.UseVisualStyleBackColor = true;
+            buttonFilter_DLD.Click += buttonFilter_Click;
+            // 
+            // textBoxSum_DLD
+            // 
+            textBoxSum_DLD.BackColor = SystemColors.Control;
+            textBoxSum_DLD.BorderStyle = BorderStyle.None;
+            textBoxSum_DLD.Location = new Point(101, 22);
+            textBoxSum_DLD.Name = "textBoxSum_DLD";
+            textBoxSum_DLD.Size = new Size(137, 16);
+            textBoxSum_DLD.TabIndex = 4;
+            toolTipSort_DLD.SetToolTip(textBoxSum_DLD, "Сумма выручки магазинов");
+            // 
+            // textBoxMax_DLD
+            // 
+            textBoxMax_DLD.BorderStyle = BorderStyle.None;
+            textBoxMax_DLD.Location = new Point(523, 22);
+            textBoxMax_DLD.Name = "textBoxMax_DLD";
+            textBoxMax_DLD.ReadOnly = true;
+            textBoxMax_DLD.Size = new Size(148, 16);
+            textBoxMax_DLD.TabIndex = 1;
+            toolTipSort_DLD.SetToolTip(textBoxMax_DLD, "Наибольшая выручка");
+            // 
+            // textBoxAvg_DLD
+            // 
+            textBoxAvg_DLD.BorderStyle = BorderStyle.None;
+            textBoxAvg_DLD.Location = new Point(244, 22);
+            textBoxAvg_DLD.Name = "textBoxAvg_DLD";
+            textBoxAvg_DLD.ReadOnly = true;
+            textBoxAvg_DLD.Size = new Size(149, 16);
+            textBoxAvg_DLD.TabIndex = 2;
+            toolTipSort_DLD.SetToolTip(textBoxAvg_DLD, "Средняя выручка");
+            // 
+            // textBoxAmount_DLD
+            // 
+            textBoxAmount_DLD.BorderStyle = BorderStyle.None;
+            textBoxAmount_DLD.Location = new Point(6, 22);
+            textBoxAmount_DLD.Name = "textBoxAmount_DLD";
+            textBoxAmount_DLD.ReadOnly = true;
+            textBoxAmount_DLD.Size = new Size(89, 16);
+            textBoxAmount_DLD.TabIndex = 0;
+            toolTipSort_DLD.SetToolTip(textBoxAmount_DLD, "Общее количество магазинов");
+            // 
+            // textBoxMin_DLD
+            // 
+            textBoxMin_DLD.BorderStyle = BorderStyle.None;
+            textBoxMin_DLD.Location = new Point(399, 22);
+            textBoxMin_DLD.Name = "textBoxMin_DLD";
+            textBoxMin_DLD.ReadOnly = true;
+            textBoxMin_DLD.Size = new Size(120, 16);
+            textBoxMin_DLD.TabIndex = 3;
+            toolTipSort_DLD.SetToolTip(textBoxMin_DLD, "Наименьшая выручка");
+            // 
             // saveFileDialogSort_DLD
             // 
             saveFileDialogSort_DLD.FileName = "saveFileDialogSort_DLD";
@@ -149,7 +211,7 @@
             series1.Legend = "Legend1";
             series1.Name = "Выручка";
             chartSort_DLD.Series.Add(series1);
-            chartSort_DLD.Size = new Size(569, 456);
+            chartSort_DLD.Size = new Size(624, 456);
             chartSort_DLD.TabIndex = 2;
             chartSort_DLD.Text = "График выручки";
             // 
@@ -179,7 +241,7 @@
             // 
             splitContainerSort_DLD.Panel2.Controls.Add(chartSort_DLD);
             splitContainerSort_DLD.Size = new Size(1092, 456);
-            splitContainerSort_DLD.SplitterDistance = 519;
+            splitContainerSort_DLD.SplitterDistance = 464;
             splitContainerSort_DLD.TabIndex = 6;
             // 
             // dataGridViewSort_DLD
@@ -195,7 +257,7 @@
             dataGridViewSort_DLD.Name = "dataGridViewSort_DLD";
             dataGridViewSort_DLD.ReadOnly = true;
             dataGridViewSort_DLD.RowHeadersVisible = false;
-            dataGridViewSort_DLD.Size = new Size(519, 456);
+            dataGridViewSort_DLD.Size = new Size(464, 456);
             dataGridViewSort_DLD.TabIndex = 1;
             // 
             // groupBoxSort_DLD
@@ -237,63 +299,6 @@
             groupBoxStats_DLD.TabIndex = 13;
             groupBoxStats_DLD.TabStop = false;
             groupBoxStats_DLD.Text = "Статистика";
-            // 
-            // textBoxSum_DLD
-            // 
-            textBoxSum_DLD.BackColor = SystemColors.Control;
-            textBoxSum_DLD.BorderStyle = BorderStyle.None;
-            textBoxSum_DLD.Location = new Point(101, 22);
-            textBoxSum_DLD.Name = "textBoxSum_DLD";
-            textBoxSum_DLD.Size = new Size(137, 16);
-            textBoxSum_DLD.TabIndex = 4;
-            // 
-            // textBoxMax_DLD
-            // 
-            textBoxMax_DLD.BorderStyle = BorderStyle.None;
-            textBoxMax_DLD.Location = new Point(523, 22);
-            textBoxMax_DLD.Name = "textBoxMax_DLD";
-            textBoxMax_DLD.ReadOnly = true;
-            textBoxMax_DLD.Size = new Size(148, 16);
-            textBoxMax_DLD.TabIndex = 1;
-            // 
-            // textBoxAvg_DLD
-            // 
-            textBoxAvg_DLD.BorderStyle = BorderStyle.None;
-            textBoxAvg_DLD.Location = new Point(244, 22);
-            textBoxAvg_DLD.Name = "textBoxAvg_DLD";
-            textBoxAvg_DLD.ReadOnly = true;
-            textBoxAvg_DLD.Size = new Size(149, 16);
-            textBoxAvg_DLD.TabIndex = 2;
-            // 
-            // textBoxAmount_DLD
-            // 
-            textBoxAmount_DLD.BorderStyle = BorderStyle.None;
-            textBoxAmount_DLD.Location = new Point(6, 22);
-            textBoxAmount_DLD.Name = "textBoxAmount_DLD";
-            textBoxAmount_DLD.ReadOnly = true;
-            textBoxAmount_DLD.Size = new Size(89, 16);
-            textBoxAmount_DLD.TabIndex = 0;
-            // 
-            // textBoxMin_DLD
-            // 
-            textBoxMin_DLD.BorderStyle = BorderStyle.None;
-            textBoxMin_DLD.Location = new Point(399, 22);
-            textBoxMin_DLD.Name = "textBoxMin_DLD";
-            textBoxMin_DLD.ReadOnly = true;
-            textBoxMin_DLD.Size = new Size(120, 16);
-            textBoxMin_DLD.TabIndex = 3;
-            // 
-            // buttonFilter_DLD
-            // 
-            buttonFilter_DLD.Enabled = false;
-            buttonFilter_DLD.Location = new Point(485, 12);
-            buttonFilter_DLD.Name = "buttonFilter_DLD";
-            buttonFilter_DLD.Size = new Size(150, 31);
-            buttonFilter_DLD.TabIndex = 14;
-            buttonFilter_DLD.Text = "Отфильтровать";
-            toolTipSort_DLD.SetToolTip(buttonFilter_DLD, "Отфильтровать таблицу\r\nОтфильтрует таблицу по выбранному сценарию\r\n");
-            buttonFilter_DLD.UseVisualStyleBackColor = true;
-            buttonFilter_DLD.Click += buttonFilter_Click;
             // 
             // comboBoxFilter_DLD
             // 

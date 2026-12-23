@@ -54,15 +54,32 @@ namespace Project.V2
         }
         private void buttonAddRow_Click(object sender, EventArgs e)
         {
-            shop.Add(new Shop { num = "", name = "", address = "", phone = "", money = ""});
+            int inindex = 0;
+            if (dataGridViewEdit_DLD.CurrentCell != null)
+            {
+                inindex = dataGridViewEdit_DLD.CurrentCell.RowIndex + 1;
+            }
+            else
+            {
+                inindex = shop.Count;
+            }
+            if (inindex > shop.Count)
+            {
+                inindex = shop.Count;
+            }
+            shop.Insert(inindex, new Shop());
         }
         private void buttonRemoveRow_Click(object sender, EventArgs e)
         {
-            if (shop.Count > 0)
+            int inindex = 0;
+            if (dataGridViewEdit_DLD.CurrentCell != null)
             {
-                shop.Remove(shop[shop.Count- 1]);
+                int rowindex = dataGridViewEdit_DLD.CurrentCell.RowIndex;
+                if (rowindex >= 0 && rowindex < shop.Count)
+                {
+                    shop.RemoveAt(rowindex);
+                }
             }
-            else { return; }
         }
         private void buttonSaveOld_Click(object sender, EventArgs e)
         {
@@ -172,7 +189,7 @@ namespace Project.V2
                 "Инструкция: " + Environment.NewLine +
                 "> Выбираете файл для изменения кнопкой \"Выбрать файл\". " + Environment.NewLine +
                 "> Редактируете необходимые данные в левом нижнем окне. " + Environment.NewLine +
-                "> Кнопками \"Сохранить в исходный файл\" и \"Сохранить в новый файл\" непосредственно сохраняете файл. ", "Инструкция", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                "> Кнопками \"Сохранить\" и \"Сохранить как...\" непосредственно сохраняете файл. ", "Инструкция", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
 
