@@ -34,6 +34,12 @@ namespace Project.V2
                 comboBoxSort_DLD.Enabled = true;
                 buttonSaveFile_DLD.Enabled = true;
 
+                textBoxAmount_DLD.Text = "Кол-во: " + ds.CountShops(shop.ToList()).ToString();
+                textBoxSum_DLD.Text = "Сумма: " + ds.SumShops (shop.ToList()).ToString() + " руб.";
+                textBoxAvg_DLD.Text = "Среднее: " + ds.AverageShops(shop.ToList()).ToString() + " руб.";
+                textBoxMin_DLD.Text = "Мин: " + ds.MinShops(shop.ToList()).ToString() + " руб.";
+                textBoxMax_DLD.Text = "Макс: " + ds.MaxShops(shop.ToList()).ToString() + " руб.";
+
                 this.chartSort_DLD.ChartAreas[0].AxisX.Title = "Сеть магазинов";
                 this.chartSort_DLD.ChartAreas[0].AxisY.Title = "Выручка";
                 this.chartSort_DLD.ChartAreas[0].AxisX.Interval = 1;
