@@ -57,6 +57,8 @@
             // 
             // dataGridViewEdit_DLD
             // 
+            dataGridViewEdit_DLD.AllowUserToResizeColumns = false;
+            dataGridViewEdit_DLD.AllowUserToResizeRows = false;
             dataGridViewEdit_DLD.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridViewEdit_DLD.ColumnHeadersVisible = false;
             dataGridViewEdit_DLD.Dock = DockStyle.Fill;
@@ -69,6 +71,8 @@
             // 
             // dataGridViewOutput_DLD
             // 
+            dataGridViewOutput_DLD.AllowUserToResizeColumns = false;
+            dataGridViewOutput_DLD.AllowUserToResizeRows = false;
             dataGridViewOutput_DLD.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridViewOutput_DLD.ColumnHeadersVisible = false;
             dataGridViewOutput_DLD.Dock = DockStyle.Fill;

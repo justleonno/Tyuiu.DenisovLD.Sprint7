@@ -11,24 +11,29 @@ namespace Project.V2
 
         private void FormMain_Load(object sender, EventArgs e)
         {
-            CenterControl(buttonEdit_DLD);
+            CenterControl(groupBoxButtons_DLD);
         }
 
         private void FormMain_Resize(object sender, EventArgs e)
         {
-            CenterControl(buttonEdit_DLD);
+            CenterControl(groupBoxButtons_DLD);
         }
 
         private void CenterControl(Control control)
         {
             control.Left = ((ClientSize.Width - control.Width) / 2);
-            control.Top = ((ClientSize.Height - control.Height) / 2) - 100;
+            control.Top = ((ClientSize.Height - control.Height) / 2)-25;
         }
 
         private void buttonEdit_Click(object sender, EventArgs e)
         {
             FormEdit formedit = new FormEdit();
             formedit.ShowDialog();
+        }
+        private void buttonSort_Click(object sender, EventArgs e)
+        {
+            FormSort formsort = new FormSort();
+            formsort.ShowDialog();
         }
         private void buttonAbout_Click(object sender, EventArgs e)
         {

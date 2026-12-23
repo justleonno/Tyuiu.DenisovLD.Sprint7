@@ -33,8 +33,10 @@
             textBoxInfo_DLD = new TextBox();
             pictureBoxC_DLD = new PictureBox();
             pictureBoxTYUIU_DLD = new PictureBox();
+            pictureBoxForms_DLD = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)pictureBoxC_DLD).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBoxTYUIU_DLD).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBoxForms_DLD).BeginInit();
             SuspendLayout();
             // 
             // buttonOK_DLD
@@ -48,7 +50,7 @@
             buttonOK_DLD.TabIndex = 0;
             buttonOK_DLD.Text = "#OK";
             buttonOK_DLD.UseVisualStyleBackColor = false;
-            buttonOK_DLD.Click += ButtonOK_DLD_Click;
+            buttonOK_DLD.Click += buttonOK_DLD_Click;
             // 
             // textBoxInfo_DLD
             // 
@@ -62,9 +64,9 @@
             // pictureBoxC_DLD
             // 
             pictureBoxC_DLD.Image = (Image)resources.GetObject("pictureBoxC_DLD.Image");
-            pictureBoxC_DLD.Location = new Point(25, 190);
+            pictureBoxC_DLD.Location = new Point(117, 202);
             pictureBoxC_DLD.Name = "pictureBoxC_DLD";
-            pictureBoxC_DLD.Size = new Size(168, 170);
+            pictureBoxC_DLD.Size = new Size(99, 99);
             pictureBoxC_DLD.TabIndex = 2;
             pictureBoxC_DLD.TabStop = false;
             // 
@@ -77,30 +79,39 @@
             pictureBoxTYUIU_DLD.TabIndex = 3;
             pictureBoxTYUIU_DLD.TabStop = false;
             // 
+            // pictureBoxForms_DLD
+            // 
+            pictureBoxForms_DLD.Image = (Image)resources.GetObject("pictureBoxForms_DLD.Image");
+            pictureBoxForms_DLD.Location = new Point(12, 202);
+            pictureBoxForms_DLD.Name = "pictureBoxForms_DLD";
+            pictureBoxForms_DLD.Size = new Size(104, 99);
+            pictureBoxForms_DLD.TabIndex = 4;
+            pictureBoxForms_DLD.TabStop = false;
+            // 
             // FormAbout
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ButtonHighlight;
             ClientSize = new Size(609, 361);
+            Controls.Add(pictureBoxForms_DLD);
             Controls.Add(pictureBoxTYUIU_DLD);
             Controls.Add(pictureBoxC_DLD);
             Controls.Add(textBoxInfo_DLD);
             Controls.Add(buttonOK_DLD);
             FormBorderStyle = FormBorderStyle.FixedSingle;
+            MaximizeBox = false;
+            MinimizeBox = false;
             Name = "FormAbout";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Сеть магазинов: О программе";
             ((System.ComponentModel.ISupportInitialize)pictureBoxC_DLD).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBoxTYUIU_DLD).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBoxForms_DLD).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
-        private void ButtonOK_DLD_Click(object sender, EventArgs e)
-        {
-            throw new NotImplementedException();
-        }
 
         #endregion
 
@@ -108,5 +119,6 @@
         private TextBox textBoxInfo_DLD;
         private PictureBox pictureBoxC_DLD;
         private PictureBox pictureBoxTYUIU_DLD;
+        private PictureBox pictureBoxForms_DLD;
     }
 }

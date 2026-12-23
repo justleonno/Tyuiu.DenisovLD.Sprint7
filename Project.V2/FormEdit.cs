@@ -23,8 +23,7 @@ namespace Project.V2
 
         }
 
-        static int rows;
-        static int cols;
+
         static string openfilepath;
         DataService ds = new DataService();
 
@@ -55,7 +54,7 @@ namespace Project.V2
         }
         private void buttonAddRow_Click(object sender, EventArgs e)
         {
-            shop.Add(new Shop { num = "", name = "", address = "", phone = "" });
+            shop.Add(new Shop { num = "", name = "", address = "", phone = "", money = ""});
         }
         private void buttonRemoveRow_Click(object sender, EventArgs e)
         {

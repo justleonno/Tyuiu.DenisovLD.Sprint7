@@ -1,0 +1,260 @@
+﻿namespace Project.V2
+{
+    partial class FormSort
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormSort));
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            buttonOpenFile_DLD = new Button();
+            openFileDialogSort_DLD = new OpenFileDialog();
+            toolTipSort_DLD = new ToolTip(components);
+            buttonSort_DLD = new Button();
+            saveFileDialogSort_DLD = new SaveFileDialog();
+            chartSort_DLD = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            comboBoxSort_DLD = new ComboBox();
+            buttonSortInfo_DLD = new Button();
+            splitContainerSort_DLD = new SplitContainer();
+            dataGridViewSort_DLD = new DataGridView();
+            groupBoxSort_DLD = new GroupBox();
+            buttonSaveFile_DLD = new Button();
+            buttonFind_DLD = new Button();
+            textBoxFind_DLD = new TextBox();
+            textBoxFindText_DLD = new TextBox();
+            ((System.ComponentModel.ISupportInitialize)chartSort_DLD).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)splitContainerSort_DLD).BeginInit();
+            splitContainerSort_DLD.Panel1.SuspendLayout();
+            splitContainerSort_DLD.Panel2.SuspendLayout();
+            splitContainerSort_DLD.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dataGridViewSort_DLD).BeginInit();
+            SuspendLayout();
+            // 
+            // buttonOpenFile_DLD
+            // 
+            buttonOpenFile_DLD.Image = (Image)resources.GetObject("buttonOpenFile_DLD.Image");
+            buttonOpenFile_DLD.Location = new Point(12, 12);
+            buttonOpenFile_DLD.Name = "buttonOpenFile_DLD";
+            buttonOpenFile_DLD.Size = new Size(150, 60);
+            buttonOpenFile_DLD.TabIndex = 0;
+            buttonOpenFile_DLD.UseVisualStyleBackColor = true;
+            buttonOpenFile_DLD.Click += buttonOpenFile_DLD_Click;
+            // 
+            // openFileDialogSort_DLD
+            // 
+            openFileDialogSort_DLD.FileName = "openFileDialogSort_DLD";
+            // 
+            // toolTipSort_DLD
+            // 
+            toolTipSort_DLD.IsBalloon = true;
+            // 
+            // buttonSort_DLD
+            // 
+            buttonSort_DLD.Enabled = false;
+            buttonSort_DLD.ImageAlign = ContentAlignment.MiddleLeft;
+            buttonSort_DLD.Location = new Point(324, 12);
+            buttonSort_DLD.Name = "buttonSort_DLD";
+            buttonSort_DLD.Size = new Size(155, 31);
+            buttonSort_DLD.TabIndex = 4;
+            buttonSort_DLD.Text = "Отсортировать";
+            toolTipSort_DLD.SetToolTip(buttonSort_DLD, "Отсортировать таблицу\r\nОтсортирует таблицу по выбранному сценарию\r\n");
+            buttonSort_DLD.UseVisualStyleBackColor = true;
+            buttonSort_DLD.Click += buttonSort_Click;
+            // 
+            // saveFileDialogSort_DLD
+            // 
+            saveFileDialogSort_DLD.FileName = "saveFileDialogSort_DLD";
+            // 
+            // chartSort_DLD
+            // 
+            chartArea1.Name = "ChartArea1";
+            chartSort_DLD.ChartAreas.Add(chartArea1);
+            chartSort_DLD.Dock = DockStyle.Fill;
+            legend1.Name = "Legend1";
+            chartSort_DLD.Legends.Add(legend1);
+            chartSort_DLD.Location = new Point(0, 0);
+            chartSort_DLD.Name = "chartSort_DLD";
+            series1.ChartArea = "ChartArea1";
+            series1.Legend = "Legend1";
+            series1.Name = "Выручка";
+            chartSort_DLD.Series.Add(series1);
+            chartSort_DLD.Size = new Size(499, 369);
+            chartSort_DLD.TabIndex = 2;
+            chartSort_DLD.Text = "График выручки";
+            // 
+            // comboBoxSort_DLD
+            // 
+            comboBoxSort_DLD.DropDownStyle = ComboBoxStyle.DropDownList;
+            comboBoxSort_DLD.Enabled = false;
+            comboBoxSort_DLD.FormattingEnabled = true;
+            comboBoxSort_DLD.Items.AddRange(new object[] { "По номеру ", "По названию А-Я", "По названию Я-А", "По выручке МИН-МАКС", "По выручке МАКС-МИН" });
+            comboBoxSort_DLD.Location = new Point(324, 49);
+            comboBoxSort_DLD.Name = "comboBoxSort_DLD";
+            comboBoxSort_DLD.Size = new Size(155, 23);
+            comboBoxSort_DLD.TabIndex = 3;
+            comboBoxSort_DLD.SelectedIndexChanged += comboBoxSort_DLD_SelectedIndexChanged;
+            // 
+            // buttonSortInfo_DLD
+            // 
+            buttonSortInfo_DLD.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            buttonSortInfo_DLD.Image = (Image)resources.GetObject("buttonSortInfo_DLD.Image");
+            buttonSortInfo_DLD.Location = new Point(912, 12);
+            buttonSortInfo_DLD.Name = "buttonSortInfo_DLD";
+            buttonSortInfo_DLD.Size = new Size(60, 60);
+            buttonSortInfo_DLD.TabIndex = 5;
+            buttonSortInfo_DLD.UseVisualStyleBackColor = true;
+            // 
+            // splitContainerSort_DLD
+            // 
+            splitContainerSort_DLD.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            splitContainerSort_DLD.Location = new Point(12, 105);
+            splitContainerSort_DLD.Name = "splitContainerSort_DLD";
+            // 
+            // splitContainerSort_DLD.Panel1
+            // 
+            splitContainerSort_DLD.Panel1.Controls.Add(dataGridViewSort_DLD);
+            // 
+            // splitContainerSort_DLD.Panel2
+            // 
+            splitContainerSort_DLD.Panel2.Controls.Add(chartSort_DLD);
+            splitContainerSort_DLD.Size = new Size(960, 369);
+            splitContainerSort_DLD.SplitterDistance = 457;
+            splitContainerSort_DLD.TabIndex = 6;
+            // 
+            // dataGridViewSort_DLD
+            // 
+            dataGridViewSort_DLD.AllowUserToAddRows = false;
+            dataGridViewSort_DLD.AllowUserToDeleteRows = false;
+            dataGridViewSort_DLD.AllowUserToResizeColumns = false;
+            dataGridViewSort_DLD.AllowUserToResizeRows = false;
+            dataGridViewSort_DLD.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewSort_DLD.ColumnHeadersVisible = false;
+            dataGridViewSort_DLD.Dock = DockStyle.Fill;
+            dataGridViewSort_DLD.Location = new Point(0, 0);
+            dataGridViewSort_DLD.Name = "dataGridViewSort_DLD";
+            dataGridViewSort_DLD.ReadOnly = true;
+            dataGridViewSort_DLD.RowHeadersVisible = false;
+            dataGridViewSort_DLD.Size = new Size(457, 369);
+            dataGridViewSort_DLD.TabIndex = 1;
+            // 
+            // groupBoxSort_DLD
+            // 
+            groupBoxSort_DLD.Location = new Point(12, 87);
+            groupBoxSort_DLD.Name = "groupBoxSort_DLD";
+            groupBoxSort_DLD.Size = new Size(957, 382);
+            groupBoxSort_DLD.TabIndex = 7;
+            groupBoxSort_DLD.TabStop = false;
+            groupBoxSort_DLD.Text = "Таблица";
+            // 
+            // buttonSaveFile_DLD
+            // 
+            buttonSaveFile_DLD.Enabled = false;
+            buttonSaveFile_DLD.Image = (Image)resources.GetObject("buttonSaveFile_DLD.Image");
+            buttonSaveFile_DLD.Location = new Point(168, 12);
+            buttonSaveFile_DLD.Name = "buttonSaveFile_DLD";
+            buttonSaveFile_DLD.Size = new Size(150, 60);
+            buttonSaveFile_DLD.TabIndex = 8;
+            buttonSaveFile_DLD.UseVisualStyleBackColor = true;
+            buttonSaveFile_DLD.Click += buttonSaveNew_Click;
+            // 
+            // buttonFind_DLD
+            // 
+            buttonFind_DLD.Image = (Image)resources.GetObject("buttonFind_DLD.Image");
+            buttonFind_DLD.Location = new Point(485, 11);
+            buttonFind_DLD.Name = "buttonFind_DLD";
+            buttonFind_DLD.Size = new Size(60, 60);
+            buttonFind_DLD.TabIndex = 9;
+            buttonFind_DLD.UseVisualStyleBackColor = true;
+            buttonFind_DLD.Click += buttonFind_Click;
+            // 
+            // textBoxFind_DLD
+            // 
+            textBoxFind_DLD.Location = new Point(551, 42);
+            textBoxFind_DLD.Name = "textBoxFind_DLD";
+            textBoxFind_DLD.Size = new Size(154, 23);
+            textBoxFind_DLD.TabIndex = 12;
+            // 
+            // textBoxFindText_DLD
+            // 
+            textBoxFindText_DLD.BorderStyle = BorderStyle.None;
+            textBoxFindText_DLD.Location = new Point(551, 20);
+            textBoxFindText_DLD.Name = "textBoxFindText_DLD";
+            textBoxFindText_DLD.ReadOnly = true;
+            textBoxFindText_DLD.Size = new Size(100, 16);
+            textBoxFindText_DLD.TabIndex = 11;
+            textBoxFindText_DLD.Text = "Поиск...";
+            // 
+            // FormSort
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(984, 486);
+            Controls.Add(textBoxFind_DLD);
+            Controls.Add(textBoxFindText_DLD);
+            Controls.Add(buttonFind_DLD);
+            Controls.Add(buttonSaveFile_DLD);
+            Controls.Add(splitContainerSort_DLD);
+            Controls.Add(buttonSortInfo_DLD);
+            Controls.Add(buttonSort_DLD);
+            Controls.Add(comboBoxSort_DLD);
+            Controls.Add(buttonOpenFile_DLD);
+            Controls.Add(groupBoxSort_DLD);
+            MinimumSize = new Size(825, 525);
+            Name = "FormSort";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Сеть магазинов: Сортировка";
+            ((System.ComponentModel.ISupportInitialize)chartSort_DLD).EndInit();
+            splitContainerSort_DLD.Panel1.ResumeLayout(false);
+            splitContainerSort_DLD.Panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)splitContainerSort_DLD).EndInit();
+            splitContainerSort_DLD.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dataGridViewSort_DLD).EndInit();
+            ResumeLayout(false);
+            PerformLayout();
+        }
+
+        #endregion
+
+        private Button buttonOpenFile_DLD;
+        private OpenFileDialog openFileDialogSort_DLD;
+        private ToolTip toolTipSort_DLD;
+        private SaveFileDialog saveFileDialogSort_DLD;
+        private System.Windows.Forms.DataVisualization.Charting.Chart chartSort_DLD;
+        private ComboBox comboBoxSort_DLD;
+        private Button buttonSort_DLD;
+        private Button buttonSortInfo_DLD;
+        private SplitContainer splitContainerSort_DLD;
+        private DataGridView dataGridViewSort_DLD;
+        private GroupBox groupBoxSort_DLD;
+        private Button buttonSaveFile_DLD;
+        private Button buttonFind_DLD;
+        private TextBox textBoxFind_DLD;
+        private TextBox textBoxFindText_DLD;
+    }
+}
