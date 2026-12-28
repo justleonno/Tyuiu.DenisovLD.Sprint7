@@ -49,6 +49,8 @@
             buttonSaveOld_DLD = new Button();
             radioButtonPie_DLD = new RadioButton();
             radioButtonCol_DLD = new RadioButton();
+            buttonAddRow_DLD = new Button();
+            buttonRemoveRow_DLD = new Button();
             saveFileDialogSort_DLD = new SaveFileDialog();
             chartSort_DLD = new System.Windows.Forms.DataVisualization.Charting.Chart();
             comboBoxSort_DLD = new ComboBox();
@@ -57,11 +59,10 @@
             dataGridViewOutput_DLD = new DataGridView();
             groupBoxSort_DLD = new GroupBox();
             textBoxFind_DLD = new TextBox();
-            textBoxFindText_DLD = new TextBox();
             groupBoxStats_DLD = new GroupBox();
             comboBoxFilter_DLD = new ComboBox();
-            buttonAddRow_DLD = new Button();
-            buttonRemoveRow_DLD = new Button();
+            comboBoxFind_DLD = new ComboBox();
+            labelSearchResult_DLD = new Label();
             ((System.ComponentModel.ISupportInitialize)chartSort_DLD).BeginInit();
             ((System.ComponentModel.ISupportInitialize)splitContainerSort_DLD).BeginInit();
             splitContainerSort_DLD.Panel1.SuspendLayout();
@@ -89,6 +90,7 @@
             // 
             // toolTipSort_DLD
             // 
+            toolTipSort_DLD.AutomaticDelay = 300;
             toolTipSort_DLD.IsBalloon = true;
             // 
             // buttonSort_DLD
@@ -108,7 +110,7 @@
             // 
             buttonSortInfo_DLD.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             buttonSortInfo_DLD.Image = (Image)resources.GetObject("buttonSortInfo_DLD.Image");
-            buttonSortInfo_DLD.Location = new Point(1044, 12);
+            buttonSortInfo_DLD.Location = new Point(1062, 12);
             buttonSortInfo_DLD.Name = "buttonSortInfo_DLD";
             buttonSortInfo_DLD.Size = new Size(60, 60);
             buttonSortInfo_DLD.TabIndex = 5;
@@ -240,6 +242,30 @@
             toolTipSort_DLD.SetToolTip(radioButtonCol_DLD, "Гистрограмма\r\nСделать вид диаграммы \"Гистограмма\"");
             radioButtonCol_DLD.UseVisualStyleBackColor = true;
             // 
+            // buttonAddRow_DLD
+            // 
+            buttonAddRow_DLD.Enabled = false;
+            buttonAddRow_DLD.Image = (Image)resources.GetObject("buttonAddRow_DLD.Image");
+            buttonAddRow_DLD.Location = new Point(210, 13);
+            buttonAddRow_DLD.Name = "buttonAddRow_DLD";
+            buttonAddRow_DLD.Size = new Size(60, 60);
+            buttonAddRow_DLD.TabIndex = 17;
+            toolTipSort_DLD.SetToolTip(buttonAddRow_DLD, "Добавить новую строку");
+            buttonAddRow_DLD.UseVisualStyleBackColor = true;
+            buttonAddRow_DLD.Click += buttonAddRow_Click;
+            // 
+            // buttonRemoveRow_DLD
+            // 
+            buttonRemoveRow_DLD.Enabled = false;
+            buttonRemoveRow_DLD.Image = (Image)resources.GetObject("buttonRemoveRow_DLD.Image");
+            buttonRemoveRow_DLD.Location = new Point(276, 13);
+            buttonRemoveRow_DLD.Name = "buttonRemoveRow_DLD";
+            buttonRemoveRow_DLD.Size = new Size(60, 60);
+            buttonRemoveRow_DLD.TabIndex = 13;
+            toolTipSort_DLD.SetToolTip(buttonRemoveRow_DLD, "Удалить выбранную строку\r\n(данное действие нельзя будет отменить)\r\n");
+            buttonRemoveRow_DLD.UseVisualStyleBackColor = true;
+            buttonRemoveRow_DLD.Click += buttonRemoveRow_Click;
+            // 
             // saveFileDialogSort_DLD
             // 
             saveFileDialogSort_DLD.FileName = "saveFileDialogSort_DLD";
@@ -251,13 +277,13 @@
             chartSort_DLD.Dock = DockStyle.Bottom;
             legend1.Name = "Legend1";
             chartSort_DLD.Legends.Add(legend1);
-            chartSort_DLD.Location = new Point(0, 489);
+            chartSort_DLD.Location = new Point(0, 493);
             chartSort_DLD.Name = "chartSort_DLD";
             series1.ChartArea = "ChartArea1";
             series1.Legend = "Legend1";
             series1.Name = "Выручка";
             chartSort_DLD.Series.Add(series1);
-            chartSort_DLD.Size = new Size(1116, 293);
+            chartSort_DLD.Size = new Size(1134, 293);
             chartSort_DLD.TabIndex = 2;
             chartSort_DLD.Text = "График выручки";
             // 
@@ -286,8 +312,8 @@
             // splitContainerSort_DLD.Panel2
             // 
             splitContainerSort_DLD.Panel2.Controls.Add(dataGridViewOutput_DLD);
-            splitContainerSort_DLD.Size = new Size(1092, 334);
-            splitContainerSort_DLD.SplitterDistance = 606;
+            splitContainerSort_DLD.Size = new Size(1110, 338);
+            splitContainerSort_DLD.SplitterDistance = 615;
             splitContainerSort_DLD.TabIndex = 6;
             // 
             // dataGridViewSort_DLD
@@ -301,7 +327,7 @@
             dataGridViewSort_DLD.Location = new Point(0, 0);
             dataGridViewSort_DLD.Name = "dataGridViewSort_DLD";
             dataGridViewSort_DLD.RowHeadersVisible = false;
-            dataGridViewSort_DLD.Size = new Size(606, 334);
+            dataGridViewSort_DLD.Size = new Size(615, 338);
             dataGridViewSort_DLD.TabIndex = 1;
             dataGridViewSort_DLD.CellValidating += dataGridViewSort_DLD_CellValidating;
             // 
@@ -313,8 +339,9 @@
             dataGridViewOutput_DLD.Dock = DockStyle.Fill;
             dataGridViewOutput_DLD.Location = new Point(0, 0);
             dataGridViewOutput_DLD.Name = "dataGridViewOutput_DLD";
+            dataGridViewOutput_DLD.ReadOnly = true;
             dataGridViewOutput_DLD.RowHeadersVisible = false;
-            dataGridViewOutput_DLD.Size = new Size(482, 334);
+            dataGridViewOutput_DLD.Size = new Size(491, 338);
             dataGridViewOutput_DLD.TabIndex = 17;
             // 
             // groupBoxSort_DLD
@@ -332,16 +359,6 @@
             textBoxFind_DLD.Name = "textBoxFind_DLD";
             textBoxFind_DLD.Size = new Size(154, 23);
             textBoxFind_DLD.TabIndex = 12;
-            // 
-            // textBoxFindText_DLD
-            // 
-            textBoxFindText_DLD.BorderStyle = BorderStyle.None;
-            textBoxFindText_DLD.Location = new Point(732, 21);
-            textBoxFindText_DLD.Name = "textBoxFindText_DLD";
-            textBoxFindText_DLD.ReadOnly = true;
-            textBoxFindText_DLD.Size = new Size(100, 16);
-            textBoxFindText_DLD.TabIndex = 11;
-            textBoxFindText_DLD.Text = "Поиск...";
             // 
             // groupBoxStats_DLD
             // 
@@ -368,33 +385,34 @@
             comboBoxFilter_DLD.TabIndex = 15;
             comboBoxFilter_DLD.SelectedIndexChanged += comboBoxFilter_DLD_SelectedIndexChanged;
             // 
-            // buttonAddRow_DLD
+            // comboBoxFind_DLD
             // 
-            buttonAddRow_DLD.Enabled = false;
-            buttonAddRow_DLD.Image = (Image)resources.GetObject("buttonAddRow_DLD.Image");
-            buttonAddRow_DLD.Location = new Point(210, 13);
-            buttonAddRow_DLD.Name = "buttonAddRow_DLD";
-            buttonAddRow_DLD.Size = new Size(60, 60);
-            buttonAddRow_DLD.TabIndex = 17;
-            buttonAddRow_DLD.UseVisualStyleBackColor = true;
-            buttonAddRow_DLD.Click += buttonAddRow_Click;
+            comboBoxFind_DLD.BackColor = SystemColors.Window;
+            comboBoxFind_DLD.Cursor = Cursors.IBeam;
+            comboBoxFind_DLD.DropDownStyle = ComboBoxStyle.DropDownList;
+            comboBoxFind_DLD.FormattingEnabled = true;
+            comboBoxFind_DLD.Items.AddRange(new object[] { "Везде", "По номеру", "По названию", "По адресу", "По телефону", "По выручке" });
+            comboBoxFind_DLD.Location = new Point(732, 14);
+            comboBoxFind_DLD.Name = "comboBoxFind_DLD";
+            comboBoxFind_DLD.Size = new Size(154, 23);
+            comboBoxFind_DLD.TabIndex = 18;
             // 
-            // buttonRemoveRow_DLD
+            // labelSearchResult_DLD
             // 
-            buttonRemoveRow_DLD.Enabled = false;
-            buttonRemoveRow_DLD.Image = (Image)resources.GetObject("buttonRemoveRow_DLD.Image");
-            buttonRemoveRow_DLD.Location = new Point(276, 13);
-            buttonRemoveRow_DLD.Name = "buttonRemoveRow_DLD";
-            buttonRemoveRow_DLD.Size = new Size(60, 60);
-            buttonRemoveRow_DLD.TabIndex = 13;
-            buttonRemoveRow_DLD.UseVisualStyleBackColor = true;
-            buttonRemoveRow_DLD.Click += buttonRemoveRow_Click;
+            labelSearchResult_DLD.AutoSize = true;
+            labelSearchResult_DLD.Location = new Point(892, 17);
+            labelSearchResult_DLD.Name = "labelSearchResult_DLD";
+            labelSearchResult_DLD.Size = new Size(51, 15);
+            labelSearchResult_DLD.TabIndex = 19;
+            labelSearchResult_DLD.Text = "Поиск...";
             // 
             // FormSort
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1116, 782);
+            ClientSize = new Size(1134, 786);
+            Controls.Add(labelSearchResult_DLD);
+            Controls.Add(comboBoxFind_DLD);
             Controls.Add(radioButtonPie_DLD);
             Controls.Add(buttonRemoveRow_DLD);
             Controls.Add(radioButtonCol_DLD);
@@ -405,7 +423,6 @@
             Controls.Add(buttonFilter_DLD);
             Controls.Add(groupBoxStats_DLD);
             Controls.Add(textBoxFind_DLD);
-            Controls.Add(textBoxFindText_DLD);
             Controls.Add(buttonFind_DLD);
             Controls.Add(buttonSaveFile_DLD);
             Controls.Add(splitContainerSort_DLD);
@@ -414,7 +431,7 @@
             Controls.Add(comboBoxSort_DLD);
             Controls.Add(buttonOpenFile_DLD);
             Controls.Add(groupBoxSort_DLD);
-            MinimumSize = new Size(1000, 700);
+            MinimumSize = new Size(1100, 700);
             Name = "FormSort";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Сеть магазинов: Сортировка";
@@ -447,7 +464,6 @@
         private Button buttonSaveFile_DLD;
         private Button buttonFind_DLD;
         private TextBox textBoxFind_DLD;
-        private TextBox textBoxFindText_DLD;
         private GroupBox groupBoxStats_DLD;
         private TextBox textBoxSum_DLD;
         private TextBox textBoxAmount_DLD;
@@ -462,5 +478,7 @@
         private Button buttonRemoveRow_DLD;
         private RadioButton radioButtonPie_DLD;
         private RadioButton radioButtonCol_DLD;
+        private ComboBox comboBoxFind_DLD;
+        private Label labelSearchResult_DLD;
     }
 }

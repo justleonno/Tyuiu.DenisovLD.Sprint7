@@ -455,31 +455,79 @@ namespace Project.V2
 
         private void buttonFind_Click(object sender, EventArgs e)
         {
-            string search = textBoxFind_DLD.Text.Trim();
-            if (string.IsNullOrEmpty(search)) return;
-            dataGridViewSort_DLD.ClearSelection();
+            string searchText = textBoxFind_DLD.Text.Trim();
+            if (string.IsNullOrEmpty(searchText)) return;
+
+            foreach (DataGridViewRow row in dataGridViewSort_DLD.Rows)
+            {
+                foreach (DataGridViewCell cell in row.Cells)
+                {
+                    cell.Style.BackColor = Color.White;
+                }
+            }
+            foreach (DataGridViewRow row in dataGridViewOutput_DLD.Rows)
+            {
+                foreach (DataGridViewCell cell in row.Cells)
+                {
+                    cell.Style.BackColor = Color.White;
+                }
+            }
+
+            int matchCount = 0;
+            bool isFirst = true;
             bool found = false;
+            int selectedCol = comboBoxFind_DLD.SelectedIndex;
+
             foreach (DataGridViewRow row in dataGridViewSort_DLD.Rows)
             {
                 if (row.IsNewRow) continue;
-                foreach (DataGridViewCell cell in row.Cells)
+
+                for (int j = 0; j < row.Cells.Count; j++)
                 {
-                    if ((cell.Value != null) && (cell.Value.ToString().Contains(search, StringComparison.OrdinalIgnoreCase)))
+                    if (selectedCol > 0 && j != selectedCol - 1) continue;
+
+                    var cell = row.Cells[j];
+                    if (cell.Value != null && cell.Value.ToString().Contains(searchText, StringComparison.OrdinalIgnoreCase))
                     {
-                        cell.Selected = true;
-                        if (!found)
+                        cell.Style.BackColor = Color.LightYellow;
+                        matchCount++;
+                        found = true;
+
+                        if (isFirst)
                         {
                             dataGridViewSort_DLD.CurrentCell = cell;
-                            found = true;
+                            isFirst = false;
                         }
-
                     }
-
                 }
             }
-            if (!found)
+            foreach (DataGridViewRow row in dataGridViewOutput_DLD.Rows)
             {
-                MessageBox.Show("Ничего не найдено.", "Поиск", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                if (row.IsNewRow) continue;
+
+                for (int j = 0; j < row.Cells.Count; j++)
+                {
+                    if (selectedCol > 0 && j != selectedCol - 1) continue;
+
+                    var cell = row.Cells[j];
+                    if (cell.Value != null && cell.Value.ToString().Contains(searchText, StringComparison.OrdinalIgnoreCase))
+                    {
+                        cell.Style.BackColor = Color.LightYellow;
+                        found = true;
+
+                        if (isFirst)
+                        {
+                            dataGridViewOutput_DLD.CurrentCell = cell;
+                            isFirst = false;
+                        }
+                    }
+                }
+            }
+            labelSearchResult_DLD.Text = $"Совпадения: {matchCount}";
+
+            if (found == false)
+            {
+                MessageBox.Show("По вашему запросу ничего не найдено.", "Поиск", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
 

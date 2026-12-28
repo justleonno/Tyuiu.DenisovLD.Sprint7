@@ -57,6 +57,7 @@
             textBoxInfo_DLD.Location = new Point(222, 12);
             textBoxInfo_DLD.Multiline = true;
             textBoxInfo_DLD.Name = "textBoxInfo_DLD";
+            textBoxInfo_DLD.ReadOnly = true;
             textBoxInfo_DLD.Size = new Size(375, 289);
             textBoxInfo_DLD.TabIndex = 1;
             textBoxInfo_DLD.Text = resources.GetString("textBoxInfo_DLD.Text");
