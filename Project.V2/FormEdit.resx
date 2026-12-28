@@ -314,4 +314,21 @@
         AABJRU5ErkJggg==
 </value>
   </data>
+  <data name="buttonRemoveRow_DLD.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAAC0AAAAtCAYAAAA6GuKaAAAABGdBTUEAALGPC/xhBQAAAEtJREFUaEPt
+        zTEKgAAQA8F7o//zrYrtYZUiIszAtskMAAAAHzhn5ir3fMaOl8FWz3dkD7WL7JF2kT3SLrJH2kX2SLvY
+        HmoFAADwcze/4fjn90FYjgAAAABJRU5ErkJggg==
+</value>
+  </data>
+  <data name="buttonAddRow_DLD.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAAC0AAAAtCAYAAAA6GuKaAAAABGdBTUEAALGPC/xhBQAAAQlJREFUaEPt
+        1TEOg1AQA1HuhpT734gIiWriDIqT/GotvQ6brWDbJpPJZHLmOI6PnJV3+OydOhwyPDJhx9ThkOGBCTum
+        DocMD0zYMXU4ZHhgwo6pwyHDAxN2TB0OGR6YsGPqcMjwwIQdU4dDhgcm7Jg6HDI8MGHH1OGQ4YEJO6bO
+        Vd758j/bvzo6DK5Uh0Mr1eHQSnU4tFIdDq1Uh0Mr1eHQSnU4tFKX6yP/CIP/9N3Phb9WE17+gh1Th0OG
+        BybsmDocMjwwYcfU4ZDhgQk7pg6HDA9M2DF1OGR4YMKOqcMhwwMTdkwdDhkemLBj6nDI8MCEHVOHQ4YH
+        JuyYOhy6wyPbg6+tyWQy+XGejHatxUByrwkAAAAASUVORK5CYII=
+</value>
+  </data>
 </root>

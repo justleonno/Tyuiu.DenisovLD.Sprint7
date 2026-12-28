@@ -117,14 +117,11 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <metadata name="toolTipMain_DLD.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>17, 17</value>
-  </metadata>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="buttonAbout_DLD.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        wAAADsABataJCQAACENJREFUWEe1lwlQk+kZxxdb1BHbqWAZHGmrnfEaZ6xjZ3TslG7b7bbr2NW6uq5O
+        vwAADr8BOAVTJAAACENJREFUWEe1lwlQk+kZxxdb1BHbqWAZHGmrnfEaZ6xjZ3TslG7b7bbr2NW6uq5O
         Wpc1uOpEFGrwQALagKzKoSgIBAJyhEMOSbhzQQg5yEkggIBICFdCuD2m3ZZ/53tRWr6JW3e2+595Jwzf
         l/f3e5/ved8P3nnnLaLX6z2sVutPzGazF/3at56lS5d67969W379esxccPCZlwEBAep169Yl+Pj4HFy+
         fPlaDw8PD/p3/q/x8/MLksokmJ6ZwrNnM5iamoC1ox3FxUXgRHL+uX///t6Nmzblrlmz5rSXl9fPlixZ
@@ -162,4 +159,7 @@
         7+Hh8R36/d9qBALBcpFI9F5lZeUegUDw1v+g/huv+/7J12kCHQAAAABJRU5ErkJggg==
 </value>
   </data>
+  <metadata name="toolTipMain_DLD.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>17, 17</value>
+  </metadata>
 </root>

@@ -38,22 +38,22 @@ namespace Project.V2.Lib
         }
         public int CountShops(List<Shop> shop)
         {
-            return shop.Count - 1;
+            return shop.Count;
         }
         public double SumShops(List<Shop> shop)
         {
-            return (shop.Skip(1).Select(s => double.TryParse(s.money, out double m) ? m : 0).ToList()).Sum();
+            return (shop.Select(s => double.TryParse(s.money, out double m) ? m : 0).ToList()).Sum();
 
         }
         public double AverageShops(List<Shop> shop)
         {
-            return ((shop.Skip(1).Select(s => double.TryParse(s.money, out double m) ? m : 0).ToList()).Sum() / (shop.Count - 1));
+            return Math.Round(((shop.Select(s => double.TryParse(s.money, out double m) ? m : 0).ToList()).Sum() / (shop.Count)), 3);
         }
         public double MinShops(List<Shop> shop)
         {
-            List<double> lols = (shop.Skip(1).Select(s => double.TryParse(s.money, out double m) ? m : 0).ToList());
+            List<double> lols = (shop.Select(s => double.TryParse(s.money, out double m) ? m : 0).ToList());
             double min = int.MaxValue;
-            for (int i = 0; i < shop.Count - 1; i++)
+            for (int i = 0; i < shop.Count; i++)
             {
                 if (lols[i] < min)
                 {
@@ -64,9 +64,9 @@ namespace Project.V2.Lib
         }
         public double MaxShops(List<Shop> shop)
         {
-            List<double> lols = (shop.Skip(1).Select(s => double.TryParse(s.money, out double m) ? m : 0).ToList());
+            List<double> lols = (shop.Select(s => double.TryParse(s.money, out double m) ? m : 0).ToList());
             double max = -1;
-            for (int i = 0; i < shop.Count - 1; i++)
+            for (int i = 0; i < shop.Count; i++)
             {
                 if (lols[i] > max)
                 {

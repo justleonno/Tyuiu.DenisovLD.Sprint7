@@ -12,12 +12,12 @@ namespace Project.V2.Test
         {
 
             string temppath = Path.GetTempFileName();
-            string testContent = "Номер;Название;Адрес;Телефон;Выручка\n" +
+            string testContent = 
                                      "101;Продукты 24;ул. Республики, 45;+7 (3452) 55-12-34;1450000\n" +
                                      "102;Свежий Хлеб;ул. Мельникайте, 88;+7 (3452) 44-98-10;890000";
             File.WriteAllText(temppath, testContent, Encoding.UTF8);
             List<Shop> res = ds.LoadFromFile(temppath);
-            Assert.AreEqual("Свежий Хлеб", res[2].name);
+            Assert.AreEqual("Свежий Хлеб", res[1].name);
             if (File.Exists(temppath))
             {
                 File.Delete(temppath);
@@ -27,7 +27,7 @@ namespace Project.V2.Test
         public void testmethodcount()
         {
             string temppath = Path.GetTempFileName();
-            string testContent = "Номер;Название;Адрес;Телефон;Выручка\n" +
+            string testContent = 
                                      "101;Продукты 24;ул. Республики, 45;+7 (3452) 55-12-34;1450000\n" +
                                      "102;Свежий Хлеб;ул. Мельникайте, 88;+7 (3452) 44-98-10;890000";
             File.WriteAllText(temppath, testContent, Encoding.UTF8);
@@ -42,7 +42,7 @@ namespace Project.V2.Test
         public void testmethodsum()
         {
             string temppath = Path.GetTempFileName();
-            string testContent = "Номер;Название;Адрес;Телефон;Выручка\n" +
+            string testContent =
                                      "101;Продукты 24;ул. Республики, 45;+7 (3452) 55-12-34;1450000\n" +
                                      "102;Свежий Хлеб;ул. Мельникайте, 88;+7 (3452) 44-98-10;890000";
             File.WriteAllText(temppath, testContent, Encoding.UTF8);
@@ -57,7 +57,7 @@ namespace Project.V2.Test
         public void testmethodavg()
         {
             string temppath = Path.GetTempFileName();
-            string testContent = "Номер;Название;Адрес;Телефон;Выручка\n" +
+            string testContent = 
                                      "101;Продукты 24;ул. Республики, 45;+7 (3452) 55-12-34;1450000\n" +
                                      "102;Свежий Хлеб;ул. Мельникайте, 88;+7 (3452) 44-98-10;890000";
             File.WriteAllText(temppath, testContent, Encoding.UTF8);
@@ -72,7 +72,7 @@ namespace Project.V2.Test
         public void testmethodmin()
         {
             string temppath = Path.GetTempFileName();
-            string testContent = "Номер;Название;Адрес;Телефон;Выручка\n" +
+            string testContent = 
                                      "101;Продукты 24;ул. Республики, 45;+7 (3452) 55-12-34;1450000\n" +
                                      "102;Свежий Хлеб;ул. Мельникайте, 88;+7 (3452) 44-98-10;890000";
             File.WriteAllText(temppath, testContent, Encoding.UTF8);
@@ -87,7 +87,7 @@ namespace Project.V2.Test
         public void testmethodmax()
         {
             string temppath = Path.GetTempFileName();
-            string testContent = "Номер;Название;Адрес;Телефон;Выручка\n" +
+            string testContent =
                                      "101;Продукты 24;ул. Республики, 45;+7 (3452) 55-12-34;1450000\n" +
                                      "102;Свежий Хлеб;ул. Мельникайте, 88;+7 (3452) 44-98-10;890000";
             File.WriteAllText(temppath, testContent, Encoding.UTF8);

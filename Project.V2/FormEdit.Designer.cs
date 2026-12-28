@@ -52,7 +52,6 @@
             splitContainerEdit_DLD.Panel1.SuspendLayout();
             splitContainerEdit_DLD.Panel2.SuspendLayout();
             splitContainerEdit_DLD.SuspendLayout();
-            groupBoxInOutput_DLD.SuspendLayout();
             SuspendLayout();
             // 
             // dataGridViewEdit_DLD
@@ -75,8 +74,7 @@
             dataGridViewOutput_DLD.AllowUserToResizeRows = false;
             dataGridViewOutput_DLD.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridViewOutput_DLD.ColumnHeadersVisible = false;
-            dataGridViewOutput_DLD.Dock = DockStyle.Fill;
-            dataGridViewOutput_DLD.Location = new Point(0, 0);
+            dataGridViewOutput_DLD.Location = new Point(-3, 0);
             dataGridViewOutput_DLD.Name = "dataGridViewOutput_DLD";
             dataGridViewOutput_DLD.RowHeadersVisible = false;
             dataGridViewOutput_DLD.Size = new Size(471, 378);
@@ -112,7 +110,7 @@
             buttonOpenFile_DLD.Image = (Image)resources.GetObject("buttonOpenFile_DLD.Image");
             buttonOpenFile_DLD.Location = new Point(12, 12);
             buttonOpenFile_DLD.Name = "buttonOpenFile_DLD";
-            buttonOpenFile_DLD.Size = new Size(150, 60);
+            buttonOpenFile_DLD.Size = new Size(60, 60);
             buttonOpenFile_DLD.TabIndex = 3;
             toolTipEdit_DLD.SetToolTip(buttonOpenFile_DLD, "Выбрать файл\r\nОткрыть файл для редактирования");
             buttonOpenFile_DLD.UseVisualStyleBackColor = true;
@@ -122,9 +120,9 @@
             // 
             buttonSaveNew_DLD.Enabled = false;
             buttonSaveNew_DLD.Image = (Image)resources.GetObject("buttonSaveNew_DLD.Image");
-            buttonSaveNew_DLD.Location = new Point(324, 12);
+            buttonSaveNew_DLD.Location = new Point(144, 12);
             buttonSaveNew_DLD.Name = "buttonSaveNew_DLD";
-            buttonSaveNew_DLD.Size = new Size(150, 60);
+            buttonSaveNew_DLD.Size = new Size(60, 60);
             buttonSaveNew_DLD.TabIndex = 4;
             toolTipEdit_DLD.SetToolTip(buttonSaveNew_DLD, "Сохранить как...\r\nСохраняет изменения в новый файл с новым именем в формате .csv\r\n");
             buttonSaveNew_DLD.UseVisualStyleBackColor = true;
@@ -134,9 +132,9 @@
             // 
             buttonSaveOld_DLD.Enabled = false;
             buttonSaveOld_DLD.Image = (Image)resources.GetObject("buttonSaveOld_DLD.Image");
-            buttonSaveOld_DLD.Location = new Point(168, 12);
+            buttonSaveOld_DLD.Location = new Point(78, 12);
             buttonSaveOld_DLD.Name = "buttonSaveOld_DLD";
-            buttonSaveOld_DLD.Size = new Size(150, 60);
+            buttonSaveOld_DLD.Size = new Size(60, 60);
             buttonSaveOld_DLD.TabIndex = 5;
             toolTipEdit_DLD.SetToolTip(buttonSaveOld_DLD, "Сохранить\r\nСохраняет изменения в исходный файл");
             buttonSaveOld_DLD.UseVisualStyleBackColor = true;
@@ -161,7 +159,7 @@
             // buttonFind_DLD
             // 
             buttonFind_DLD.Image = (Image)resources.GetObject("buttonFind_DLD.Image");
-            buttonFind_DLD.Location = new Point(480, 12);
+            buttonFind_DLD.Location = new Point(342, 12);
             buttonFind_DLD.Name = "buttonFind_DLD";
             buttonFind_DLD.Size = new Size(60, 60);
             buttonFind_DLD.TabIndex = 8;
@@ -172,11 +170,11 @@
             // buttonRemoveRow_DLD
             // 
             buttonRemoveRow_DLD.Enabled = false;
-            buttonRemoveRow_DLD.Location = new Point(79, 0);
+            buttonRemoveRow_DLD.Image = (Image)resources.GetObject("buttonRemoveRow_DLD.Image");
+            buttonRemoveRow_DLD.Location = new Point(276, 12);
             buttonRemoveRow_DLD.Name = "buttonRemoveRow_DLD";
-            buttonRemoveRow_DLD.Size = new Size(15, 15);
+            buttonRemoveRow_DLD.Size = new Size(60, 60);
             buttonRemoveRow_DLD.TabIndex = 12;
-            buttonRemoveRow_DLD.Text = "‾ ";
             toolTipEdit_DLD.SetToolTip(buttonRemoveRow_DLD, "Убрать строку");
             buttonRemoveRow_DLD.UseVisualStyleBackColor = true;
             buttonRemoveRow_DLD.Click += buttonRemoveRow_Click;
@@ -184,19 +182,17 @@
             // buttonAddRow_DLD
             // 
             buttonAddRow_DLD.Enabled = false;
-            buttonAddRow_DLD.Location = new Point(62, 0);
+            buttonAddRow_DLD.Image = (Image)resources.GetObject("buttonAddRow_DLD.Image");
+            buttonAddRow_DLD.Location = new Point(210, 12);
             buttonAddRow_DLD.Name = "buttonAddRow_DLD";
-            buttonAddRow_DLD.Size = new Size(15, 15);
+            buttonAddRow_DLD.Size = new Size(60, 60);
             buttonAddRow_DLD.TabIndex = 11;
-            buttonAddRow_DLD.Text = "⁺";
             toolTipEdit_DLD.SetToolTip(buttonAddRow_DLD, "Добавить строку");
             buttonAddRow_DLD.UseVisualStyleBackColor = true;
             buttonAddRow_DLD.Click += buttonAddRow_Click;
             // 
             // groupBoxInOutput_DLD
             // 
-            groupBoxInOutput_DLD.Controls.Add(buttonRemoveRow_DLD);
-            groupBoxInOutput_DLD.Controls.Add(buttonAddRow_DLD);
             groupBoxInOutput_DLD.Location = new Point(12, 78);
             groupBoxInOutput_DLD.Name = "groupBoxInOutput_DLD";
             groupBoxInOutput_DLD.Size = new Size(860, 496);
@@ -207,7 +203,7 @@
             // textBoxFindText_DLD
             // 
             textBoxFindText_DLD.BorderStyle = BorderStyle.None;
-            textBoxFindText_DLD.Location = new Point(546, 27);
+            textBoxFindText_DLD.Location = new Point(408, 27);
             textBoxFindText_DLD.Name = "textBoxFindText_DLD";
             textBoxFindText_DLD.ReadOnly = true;
             textBoxFindText_DLD.Size = new Size(100, 16);
@@ -216,7 +212,7 @@
             // 
             // textBoxFind_DLD
             // 
-            textBoxFind_DLD.Location = new Point(546, 49);
+            textBoxFind_DLD.Location = new Point(408, 49);
             textBoxFind_DLD.Name = "textBoxFind_DLD";
             textBoxFind_DLD.Size = new Size(154, 23);
             textBoxFind_DLD.TabIndex = 10;
@@ -226,7 +222,9 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(984, 486);
+            Controls.Add(buttonRemoveRow_DLD);
             Controls.Add(textBoxFind_DLD);
+            Controls.Add(buttonAddRow_DLD);
             Controls.Add(textBoxFindText_DLD);
             Controls.Add(buttonFind_DLD);
             Controls.Add(buttonEditAbout_DLD);
@@ -245,7 +243,6 @@
             splitContainerEdit_DLD.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)splitContainerEdit_DLD).EndInit();
             splitContainerEdit_DLD.ResumeLayout(false);
-            groupBoxInOutput_DLD.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }

@@ -46,22 +46,29 @@
             textBoxAvg_DLD = new TextBox();
             textBoxAmount_DLD = new TextBox();
             textBoxMin_DLD = new TextBox();
+            buttonSaveOld_DLD = new Button();
+            radioButtonPie_DLD = new RadioButton();
+            radioButtonCol_DLD = new RadioButton();
             saveFileDialogSort_DLD = new SaveFileDialog();
             chartSort_DLD = new System.Windows.Forms.DataVisualization.Charting.Chart();
             comboBoxSort_DLD = new ComboBox();
             splitContainerSort_DLD = new SplitContainer();
             dataGridViewSort_DLD = new DataGridView();
+            dataGridViewOutput_DLD = new DataGridView();
             groupBoxSort_DLD = new GroupBox();
             textBoxFind_DLD = new TextBox();
             textBoxFindText_DLD = new TextBox();
             groupBoxStats_DLD = new GroupBox();
             comboBoxFilter_DLD = new ComboBox();
+            buttonAddRow_DLD = new Button();
+            buttonRemoveRow_DLD = new Button();
             ((System.ComponentModel.ISupportInitialize)chartSort_DLD).BeginInit();
             ((System.ComponentModel.ISupportInitialize)splitContainerSort_DLD).BeginInit();
             splitContainerSort_DLD.Panel1.SuspendLayout();
             splitContainerSort_DLD.Panel2.SuspendLayout();
             splitContainerSort_DLD.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewSort_DLD).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dataGridViewOutput_DLD).BeginInit();
             groupBoxStats_DLD.SuspendLayout();
             SuspendLayout();
             // 
@@ -70,7 +77,7 @@
             buttonOpenFile_DLD.Image = (Image)resources.GetObject("buttonOpenFile_DLD.Image");
             buttonOpenFile_DLD.Location = new Point(12, 12);
             buttonOpenFile_DLD.Name = "buttonOpenFile_DLD";
-            buttonOpenFile_DLD.Size = new Size(150, 60);
+            buttonOpenFile_DLD.Size = new Size(60, 60);
             buttonOpenFile_DLD.TabIndex = 0;
             toolTipSort_DLD.SetToolTip(buttonOpenFile_DLD, "Выбрать файл\r\nОткрыть файл для редактирования\r\n");
             buttonOpenFile_DLD.UseVisualStyleBackColor = true;
@@ -88,7 +95,7 @@
             // 
             buttonSort_DLD.Enabled = false;
             buttonSort_DLD.ImageAlign = ContentAlignment.MiddleLeft;
-            buttonSort_DLD.Location = new Point(324, 12);
+            buttonSort_DLD.Location = new Point(342, 13);
             buttonSort_DLD.Name = "buttonSort_DLD";
             buttonSort_DLD.Size = new Size(155, 31);
             buttonSort_DLD.TabIndex = 4;
@@ -113,9 +120,9 @@
             // 
             buttonSaveFile_DLD.Enabled = false;
             buttonSaveFile_DLD.Image = (Image)resources.GetObject("buttonSaveFile_DLD.Image");
-            buttonSaveFile_DLD.Location = new Point(168, 12);
+            buttonSaveFile_DLD.Location = new Point(144, 13);
             buttonSaveFile_DLD.Name = "buttonSaveFile_DLD";
-            buttonSaveFile_DLD.Size = new Size(150, 60);
+            buttonSaveFile_DLD.Size = new Size(60, 60);
             buttonSaveFile_DLD.TabIndex = 8;
             toolTipSort_DLD.SetToolTip(buttonSaveFile_DLD, "Сохранить в новый файл\r\nСохраняет изменения в новый файл с новым именем в формате .csv\r\n");
             buttonSaveFile_DLD.UseVisualStyleBackColor = true;
@@ -124,7 +131,7 @@
             // buttonFind_DLD
             // 
             buttonFind_DLD.Image = (Image)resources.GetObject("buttonFind_DLD.Image");
-            buttonFind_DLD.Location = new Point(645, 12);
+            buttonFind_DLD.Location = new Point(666, 12);
             buttonFind_DLD.Name = "buttonFind_DLD";
             buttonFind_DLD.Size = new Size(60, 60);
             buttonFind_DLD.TabIndex = 9;
@@ -135,7 +142,7 @@
             // buttonFilter_DLD
             // 
             buttonFilter_DLD.Enabled = false;
-            buttonFilter_DLD.Location = new Point(485, 12);
+            buttonFilter_DLD.Location = new Point(503, 13);
             buttonFilter_DLD.Name = "buttonFilter_DLD";
             buttonFilter_DLD.Size = new Size(150, 31);
             buttonFilter_DLD.TabIndex = 14;
@@ -157,10 +164,10 @@
             // textBoxMax_DLD
             // 
             textBoxMax_DLD.BorderStyle = BorderStyle.None;
-            textBoxMax_DLD.Location = new Point(523, 22);
+            textBoxMax_DLD.Location = new Point(578, 22);
             textBoxMax_DLD.Name = "textBoxMax_DLD";
             textBoxMax_DLD.ReadOnly = true;
-            textBoxMax_DLD.Size = new Size(148, 16);
+            textBoxMax_DLD.Size = new Size(130, 16);
             textBoxMax_DLD.TabIndex = 1;
             toolTipSort_DLD.SetToolTip(textBoxMax_DLD, "Наибольшая выручка");
             // 
@@ -170,7 +177,7 @@
             textBoxAvg_DLD.Location = new Point(244, 22);
             textBoxAvg_DLD.Name = "textBoxAvg_DLD";
             textBoxAvg_DLD.ReadOnly = true;
-            textBoxAvg_DLD.Size = new Size(149, 16);
+            textBoxAvg_DLD.Size = new Size(201, 16);
             textBoxAvg_DLD.TabIndex = 2;
             toolTipSort_DLD.SetToolTip(textBoxAvg_DLD, "Средняя выручка");
             // 
@@ -187,12 +194,51 @@
             // textBoxMin_DLD
             // 
             textBoxMin_DLD.BorderStyle = BorderStyle.None;
-            textBoxMin_DLD.Location = new Point(399, 22);
+            textBoxMin_DLD.Location = new Point(452, 22);
             textBoxMin_DLD.Name = "textBoxMin_DLD";
             textBoxMin_DLD.ReadOnly = true;
             textBoxMin_DLD.Size = new Size(120, 16);
             textBoxMin_DLD.TabIndex = 3;
             toolTipSort_DLD.SetToolTip(textBoxMin_DLD, "Наименьшая выручка");
+            // 
+            // buttonSaveOld_DLD
+            // 
+            buttonSaveOld_DLD.Enabled = false;
+            buttonSaveOld_DLD.Image = (Image)resources.GetObject("buttonSaveOld_DLD.Image");
+            buttonSaveOld_DLD.Location = new Point(78, 13);
+            buttonSaveOld_DLD.Name = "buttonSaveOld_DLD";
+            buttonSaveOld_DLD.Size = new Size(60, 60);
+            buttonSaveOld_DLD.TabIndex = 16;
+            toolTipSort_DLD.SetToolTip(buttonSaveOld_DLD, "Сохранить\r\nСохраняет изменения в исходный файл\r\n");
+            buttonSaveOld_DLD.UseVisualStyleBackColor = true;
+            buttonSaveOld_DLD.Click += buttonSaveOld_Click;
+            // 
+            // radioButtonPie_DLD
+            // 
+            radioButtonPie_DLD.AutoSize = true;
+            radioButtonPie_DLD.Enabled = false;
+            radioButtonPie_DLD.Location = new Point(732, 106);
+            radioButtonPie_DLD.Name = "radioButtonPie_DLD";
+            radioButtonPie_DLD.Size = new Size(139, 19);
+            radioButtonPie_DLD.TabIndex = 3;
+            radioButtonPie_DLD.Text = "Круговая диаграмма";
+            toolTipSort_DLD.SetToolTip(radioButtonPie_DLD, "Круговая диаграмма\r\nСделать вид диаграммы \"Круговая диаграмма\"");
+            radioButtonPie_DLD.UseVisualStyleBackColor = true;
+            radioButtonPie_DLD.CheckedChanged += radioButtonPie_DLD_CheckedChanged;
+            // 
+            // radioButtonCol_DLD
+            // 
+            radioButtonCol_DLD.AutoSize = true;
+            radioButtonCol_DLD.Checked = true;
+            radioButtonCol_DLD.Enabled = false;
+            radioButtonCol_DLD.Location = new Point(732, 88);
+            radioButtonCol_DLD.Name = "radioButtonCol_DLD";
+            radioButtonCol_DLD.Size = new Size(98, 19);
+            radioButtonCol_DLD.TabIndex = 2;
+            radioButtonCol_DLD.TabStop = true;
+            radioButtonCol_DLD.Text = "Гистограмма";
+            toolTipSort_DLD.SetToolTip(radioButtonCol_DLD, "Гистрограмма\r\nСделать вид диаграммы \"Гистограмма\"");
+            radioButtonCol_DLD.UseVisualStyleBackColor = true;
             // 
             // saveFileDialogSort_DLD
             // 
@@ -202,16 +248,16 @@
             // 
             chartArea1.Name = "ChartArea1";
             chartSort_DLD.ChartAreas.Add(chartArea1);
-            chartSort_DLD.Dock = DockStyle.Fill;
+            chartSort_DLD.Dock = DockStyle.Bottom;
             legend1.Name = "Legend1";
             chartSort_DLD.Legends.Add(legend1);
-            chartSort_DLD.Location = new Point(0, 0);
+            chartSort_DLD.Location = new Point(0, 489);
             chartSort_DLD.Name = "chartSort_DLD";
             series1.ChartArea = "ChartArea1";
             series1.Legend = "Legend1";
             series1.Name = "Выручка";
             chartSort_DLD.Series.Add(series1);
-            chartSort_DLD.Size = new Size(624, 456);
+            chartSort_DLD.Size = new Size(1116, 293);
             chartSort_DLD.TabIndex = 2;
             chartSort_DLD.Text = "График выручки";
             // 
@@ -221,7 +267,7 @@
             comboBoxSort_DLD.Enabled = false;
             comboBoxSort_DLD.FormattingEnabled = true;
             comboBoxSort_DLD.Items.AddRange(new object[] { "По номеру ", "По названию А-Я", "По названию Я-А", "По выручке МИН-МАКС", "По выручке МАКС-МИН" });
-            comboBoxSort_DLD.Location = new Point(324, 49);
+            comboBoxSort_DLD.Location = new Point(342, 50);
             comboBoxSort_DLD.Name = "comboBoxSort_DLD";
             comboBoxSort_DLD.Size = new Size(155, 23);
             comboBoxSort_DLD.TabIndex = 3;
@@ -239,9 +285,9 @@
             // 
             // splitContainerSort_DLD.Panel2
             // 
-            splitContainerSort_DLD.Panel2.Controls.Add(chartSort_DLD);
-            splitContainerSort_DLD.Size = new Size(1092, 456);
-            splitContainerSort_DLD.SplitterDistance = 464;
+            splitContainerSort_DLD.Panel2.Controls.Add(dataGridViewOutput_DLD);
+            splitContainerSort_DLD.Size = new Size(1092, 334);
+            splitContainerSort_DLD.SplitterDistance = 606;
             splitContainerSort_DLD.TabIndex = 6;
             // 
             // dataGridViewSort_DLD
@@ -251,27 +297,38 @@
             dataGridViewSort_DLD.AllowUserToResizeColumns = false;
             dataGridViewSort_DLD.AllowUserToResizeRows = false;
             dataGridViewSort_DLD.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewSort_DLD.ColumnHeadersVisible = false;
             dataGridViewSort_DLD.Dock = DockStyle.Fill;
             dataGridViewSort_DLD.Location = new Point(0, 0);
             dataGridViewSort_DLD.Name = "dataGridViewSort_DLD";
-            dataGridViewSort_DLD.ReadOnly = true;
             dataGridViewSort_DLD.RowHeadersVisible = false;
-            dataGridViewSort_DLD.Size = new Size(464, 456);
+            dataGridViewSort_DLD.Size = new Size(606, 334);
             dataGridViewSort_DLD.TabIndex = 1;
+            dataGridViewSort_DLD.CellValidating += dataGridViewSort_DLD_CellValidating;
+            // 
+            // dataGridViewOutput_DLD
+            // 
+            dataGridViewOutput_DLD.AllowUserToResizeColumns = false;
+            dataGridViewOutput_DLD.AllowUserToResizeRows = false;
+            dataGridViewOutput_DLD.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewOutput_DLD.Dock = DockStyle.Fill;
+            dataGridViewOutput_DLD.Location = new Point(0, 0);
+            dataGridViewOutput_DLD.Name = "dataGridViewOutput_DLD";
+            dataGridViewOutput_DLD.RowHeadersVisible = false;
+            dataGridViewOutput_DLD.Size = new Size(482, 334);
+            dataGridViewOutput_DLD.TabIndex = 17;
             // 
             // groupBoxSort_DLD
             // 
             groupBoxSort_DLD.Location = new Point(12, 131);
             groupBoxSort_DLD.Name = "groupBoxSort_DLD";
-            groupBoxSort_DLD.Size = new Size(957, 338);
+            groupBoxSort_DLD.Size = new Size(957, 51);
             groupBoxSort_DLD.TabIndex = 7;
             groupBoxSort_DLD.TabStop = false;
             groupBoxSort_DLD.Text = "Таблица";
             // 
             // textBoxFind_DLD
             // 
-            textBoxFind_DLD.Location = new Point(711, 43);
+            textBoxFind_DLD.Location = new Point(732, 43);
             textBoxFind_DLD.Name = "textBoxFind_DLD";
             textBoxFind_DLD.Size = new Size(154, 23);
             textBoxFind_DLD.TabIndex = 12;
@@ -279,7 +336,7 @@
             // textBoxFindText_DLD
             // 
             textBoxFindText_DLD.BorderStyle = BorderStyle.None;
-            textBoxFindText_DLD.Location = new Point(711, 21);
+            textBoxFindText_DLD.Location = new Point(732, 21);
             textBoxFindText_DLD.Name = "textBoxFindText_DLD";
             textBoxFindText_DLD.ReadOnly = true;
             textBoxFindText_DLD.Size = new Size(100, 16);
@@ -295,7 +352,7 @@
             groupBoxStats_DLD.Controls.Add(textBoxMin_DLD);
             groupBoxStats_DLD.Location = new Point(12, 78);
             groupBoxStats_DLD.Name = "groupBoxStats_DLD";
-            groupBoxStats_DLD.Size = new Size(693, 47);
+            groupBoxStats_DLD.Size = new Size(714, 47);
             groupBoxStats_DLD.TabIndex = 13;
             groupBoxStats_DLD.TabStop = false;
             groupBoxStats_DLD.Text = "Статистика";
@@ -305,18 +362,46 @@
             comboBoxFilter_DLD.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBoxFilter_DLD.Enabled = false;
             comboBoxFilter_DLD.FormattingEnabled = true;
-            comboBoxFilter_DLD.Location = new Point(485, 49);
+            comboBoxFilter_DLD.Location = new Point(503, 50);
             comboBoxFilter_DLD.Name = "comboBoxFilter_DLD";
             comboBoxFilter_DLD.Size = new Size(150, 23);
             comboBoxFilter_DLD.TabIndex = 15;
             comboBoxFilter_DLD.SelectedIndexChanged += comboBoxFilter_DLD_SelectedIndexChanged;
             // 
+            // buttonAddRow_DLD
+            // 
+            buttonAddRow_DLD.Enabled = false;
+            buttonAddRow_DLD.Image = (Image)resources.GetObject("buttonAddRow_DLD.Image");
+            buttonAddRow_DLD.Location = new Point(210, 13);
+            buttonAddRow_DLD.Name = "buttonAddRow_DLD";
+            buttonAddRow_DLD.Size = new Size(60, 60);
+            buttonAddRow_DLD.TabIndex = 17;
+            buttonAddRow_DLD.UseVisualStyleBackColor = true;
+            buttonAddRow_DLD.Click += buttonAddRow_Click;
+            // 
+            // buttonRemoveRow_DLD
+            // 
+            buttonRemoveRow_DLD.Enabled = false;
+            buttonRemoveRow_DLD.Image = (Image)resources.GetObject("buttonRemoveRow_DLD.Image");
+            buttonRemoveRow_DLD.Location = new Point(276, 13);
+            buttonRemoveRow_DLD.Name = "buttonRemoveRow_DLD";
+            buttonRemoveRow_DLD.Size = new Size(60, 60);
+            buttonRemoveRow_DLD.TabIndex = 13;
+            buttonRemoveRow_DLD.UseVisualStyleBackColor = true;
+            buttonRemoveRow_DLD.Click += buttonRemoveRow_Click;
+            // 
             // FormSort
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1116, 617);
+            ClientSize = new Size(1116, 782);
+            Controls.Add(radioButtonPie_DLD);
+            Controls.Add(buttonRemoveRow_DLD);
+            Controls.Add(radioButtonCol_DLD);
+            Controls.Add(buttonAddRow_DLD);
+            Controls.Add(buttonSaveOld_DLD);
             Controls.Add(comboBoxFilter_DLD);
+            Controls.Add(chartSort_DLD);
             Controls.Add(buttonFilter_DLD);
             Controls.Add(groupBoxStats_DLD);
             Controls.Add(textBoxFind_DLD);
@@ -329,7 +414,7 @@
             Controls.Add(comboBoxSort_DLD);
             Controls.Add(buttonOpenFile_DLD);
             Controls.Add(groupBoxSort_DLD);
-            MinimumSize = new Size(975, 525);
+            MinimumSize = new Size(1000, 700);
             Name = "FormSort";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Сеть магазинов: Сортировка";
@@ -339,6 +424,7 @@
             ((System.ComponentModel.ISupportInitialize)splitContainerSort_DLD).EndInit();
             splitContainerSort_DLD.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridViewSort_DLD).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dataGridViewOutput_DLD).EndInit();
             groupBoxStats_DLD.ResumeLayout(false);
             groupBoxStats_DLD.PerformLayout();
             ResumeLayout(false);
@@ -370,5 +456,11 @@
         private TextBox textBoxMin_DLD;
         private Button buttonFilter_DLD;
         private ComboBox comboBoxFilter_DLD;
+        private Button buttonSaveOld_DLD;
+        private DataGridView dataGridViewOutput_DLD;
+        private Button buttonAddRow_DLD;
+        private Button buttonRemoveRow_DLD;
+        private RadioButton radioButtonPie_DLD;
+        private RadioButton radioButtonCol_DLD;
     }
 }
